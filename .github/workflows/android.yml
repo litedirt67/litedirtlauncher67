@@ -42,7 +42,13 @@ jobs:
       - name: Checkout PojavLauncher v3_openjdk source
         run: |
           git clone --depth 1 --recursive --branch v3_openjdk https://github.com/PojavLauncherTeam/PojavLauncher.git pojav
-      - uses: actions/setup-java@v4
+      - name: Setup Java 8 toolchain
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+      - name: Setup Java 17 for Gradle
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
