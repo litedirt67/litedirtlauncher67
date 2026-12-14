@@ -21,3 +21,10 @@ jobs:
           gradle-version: '8.9'
       - name: Assemble debug APK
         run: gradle assembleDebug
+      - name: Upload ARM-compatible debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: litedirtLauncher-arm-compatible-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
