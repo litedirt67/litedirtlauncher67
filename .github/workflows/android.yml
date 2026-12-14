@@ -19,12 +19,21 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Assemble debug APK
-        run: gradle assembleDebug
+      - name: Assemble debug and release APKs
+        run: gradle assembleDebug assembleRelease
+      - name: Name releasearm APK
+        run: mv app/build/outputs/apk/release/app-release-unsigned.apk app/build/outputs/apk/release/litedirtLauncher-releasearm-universal-unsigned.apk
       - name: Upload ARM-compatible debug APK
         uses: actions/upload-artifact@v4
         with:
           name: litedirtLauncher-arm-compatible-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload releasearm APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: litedirtLauncher-releasearm-universal-unsigned
+          path: app/build/outputs/apk/release/litedirtLauncher-releasearm-universal-unsigned.apk
           if-no-files-found: error
           retention-days: 14

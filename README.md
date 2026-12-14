@@ -11,10 +11,10 @@ This first iteration is a functional UI preview: home, version selection, librar
 Open this project in Android Studio (JDK 17, Android SDK 35), or with Gradle 8.9:
 
 ```sh
-gradle assembleDebug
+gradle assembleDebug assembleRelease
 ```
 
-The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. The release variant is written as `app/build/outputs/apk/release/app-release-unsigned.apk`; the CI workflow renames it to `litedirtLauncher-releasearm-universal-unsigned.apk` and uploads it as an artifact. Because this app has no native libraries, the APK is universal and ARM-compatible. The release APK is unsigned until a project-owned signing keystore is configured; the debug APK is signed for testing only.
 
 ## Upstream projects
 
