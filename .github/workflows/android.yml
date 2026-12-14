@@ -68,9 +68,12 @@ jobs:
 
   mojo-renderer:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
       ANDROID_HOME: /usr/local/lib/android/sdk
+      GH_TOKEN: ${{ github.token }}
     steps:
       - name: Checkout Mojolauncher justicia-h2 source
         run: git clone --depth 1 --recursive --branch v3_openjdk https://github.com/MojoLauncher/MojoLauncher.git mojo
@@ -85,10 +88,28 @@ jobs:
       - name: Assemble Mojolauncher full release
         working-directory: mojo
         run: ./gradlew :app_mojo:assembleFullRelease
-      - name: Upload Mojolauncher Mesa LTW renderer APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: litedirtLauncher-Mojolauncher-Mesa-LTW-Renderer
-          path: mojo/app_mojo/build/outputs/apk/full/release/*.apk
-          if-no-files-found: error
-          retention-days: 14
+      - name: Verify APK size and stage direct download
+        id: apk
+        run: |
+          mapfile -t apks < <(find mojo/app_mojo/build/outputs/apk/full/release -maxdepth 1 -type f -name '*.apk' -print)
+          if [ "${#apks[@]}" -ne 1 ]; then
+            echo "Expected exactly one universal APK, found ${#apks[@]}" >&2
+            exit 1
+          fi
+          apk="${apks[0]}"
+          bytes=$(stat -c '%s' "$apk")
+          echo "Built APK: $apk ($bytes bytes)"
+          if [ "$bytes" -lt 100000000 ]; then
+            echo "APK is below the requested 100,000,000-byte minimum; refusing to publish an undersized release." >&2
+            exit 1
+          fi
+          mkdir -p release
+          cp "$apk" release/litedirtLauncher-Mojolauncher-arm.apk
+      - name: Publish direct APK download
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          tag="litedirtlauncher-${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" release/litedirtLauncher-Mojolauncher-arm.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "litedirtLauncher Mojolauncher ARM build ${GITHUB_RUN_NUMBER}" \
+            --notes "Direct APK asset (not an Actions ZIP). Built from Mojolauncher justice-h2 source. Verify the upstream license and compatibility notes before distribution."

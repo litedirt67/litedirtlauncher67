@@ -2,11 +2,9 @@
 
 A custom Android Minecraft Java launcher project combining the litedirtLauncher/Zalith-inspired interface with Pojav-compatible runtime source and Mojolauncher's Mesa/LTW renderer stack.
 
-## Renderer recommendation
+## APK downloads
 
-- **Recommended: Turnip + Vulkan** for Qualcomm Adreno GPUs.
-- Mojolauncher's Mesa 26.3 and LTW renderer stack remains available as a compatibility fallback for shader-heavy and modded clients.
-- NeoForge, Fabric, Forge, resource packs, shaders, worlds, and mods are managed by the upstream instance engine once full runtime integration is connected.
+The litedirtLauncher UI and Pojav engine builds remain available as GitHub Actions artifacts (download ZIP, then extract the APK). For Mojolauncher, manually run the **Android builds** workflow: when its APK is at least 100,000,000 bytes, CI publishes a GitHub Release with a direct `.apk` asset, avoiding the Actions artifact ZIP wrapper. CI refuses to publish a smaller file; it does not pad APKs to meet the size threshold. GitHub Releases can be downloaded directly as APK files.
 
 ## Engine and renderer tracks
 
@@ -14,11 +12,16 @@ A custom Android Minecraft Java launcher project combining the litedirtLauncher/
 - **Mojolauncher renderer** builds Mojolauncher's `v3_openjdk` source with Mesa 26.3, LTW shader improvements, NeoForge startup fixes, and 26.4 support.
 - **litedirtLauncher UI** provides the dark green launcher interface, profiles, version navigation, library views, and settings.
 
-## APK builds
+The Mojolauncher APK must be at least 100,000,000 bytes for a direct release. Its exact build size can vary. CI APKs are unsigned/debug variants unless a project-owned keystore is configured.
 
-GitHub Actions builds all three tracks. Mojolauncher artifacts are normally 70–100 MiB. CI APKs are debug/unsigned variants unless a project-owned keystore is configured.
+## Renderer recommendation
 
-Native source builds usually take more than 5 minutes on GitHub Actions; 10–20 minutes is typical for a cold first build.
+- **Recommended: Turnip + Vulkan** for Qualcomm Adreno GPUs.
+- Mojolauncher's Mesa/LTW renderer stack remains available for compatibility.
+
+## Mods and resource packs
+
+The screenshots-inspired UI has entry points for mods, modpacks, resource packs, worlds, and shader packs. Marketplace cards are currently preview data; engine-backed downloads and instance file management are not integrated yet.
 
 ## Upstream projects
 
