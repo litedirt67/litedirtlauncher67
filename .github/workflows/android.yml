@@ -1,4 +1,4 @@
-name: Android build
+name: Android builds
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  litedirt-ui:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,21 +19,44 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Assemble debug and release APKs
+      - name: Assemble litedirtLauncher APKs
         run: gradle assembleDebug assembleRelease
-      - name: Name releasearm APK
+      - name: Name release APK
         run: mv app/build/outputs/apk/release/app-release-unsigned.apk app/build/outputs/apk/release/litedirtLauncher-releasearm-universal-unsigned.apk
-      - name: Upload ARM-compatible debug APK
+      - name: Upload litedirtLauncher APK artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: litedirtLauncher-arm-compatible-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: litedirtLauncher-apks
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 14
-      - name: Upload releasearm APK
+
+  mojo-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Mojolauncher justicia-h2 source
+        run: |
+          git clone --depth 1 --recursive --branch v3_openjdk https://github.com/MojoLauncher/MojoLauncher.git mojo
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Setup Android NDK 29
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r29
+          link-to-sdk: true
+      - name: Assemble Mojolauncher full release
+        working-directory: mojo
+        run: ./gradlew :app_mojo:assembleFullRelease
+      - name: Upload Mojolauncher release APK
         uses: actions/upload-artifact@v4
         with:
-          name: litedirtLauncher-releasearm-universal-unsigned
-          path: app/build/outputs/apk/release/litedirtLauncher-releasearm-universal-unsigned.apk
+          name: Mojolauncher-justicia-h2-arm-compatible
+          path: mojo/app_mojo/build/outputs/apk/full/release/*.apk
           if-no-files-found: error
           retention-days: 14
