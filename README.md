@@ -30,3 +30,14 @@ The screenshots-inspired UI has entry points for mods, modpacks, resource packs,
 - [Zalith Launcher](https://github.com/ZalithLauncher/ZalithLauncher)
 
 The original litedirtLauncher UI scaffold is under the MIT License; see [LICENSE](LICENSE). Integrated engine code remains subject to upstream LGPL/GPL licenses and notices.
+
+## justice-h2 Mojolauncher engine source
+
+The `engine/` directory contains the Mojolauncher justicia-h2 Android source archive supplied for this project, including native submodule sources for GLFW, Mojo exec, SDL, and NoBlocklist. Build it from:
+
+```sh
+cd engine
+./gradlew :app_mojo:assembleFullRelease
+```
+
+This source retains Mojolauncher's upstream LGPL-3.0 license and build identity until a separately authorized rebrand/signing integration is added.
