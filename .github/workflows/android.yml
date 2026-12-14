@@ -33,30 +33,31 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  mojo-source:
+  pojav-engine:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+      ANDROID_HOME: /usr/local/lib/android/sdk
     steps:
-      - name: Checkout Mojolauncher justicia-h2 source
+      - name: Checkout PojavLauncher v3_openjdk source
         run: |
-          git clone --depth 1 --recursive --branch v3_openjdk https://github.com/MojoLauncher/MojoLauncher.git mojo
+          git clone --depth 1 --recursive --branch v3_openjdk https://github.com/PojavLauncherTeam/PojavLauncher.git pojav
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-      - name: Setup Android NDK 29
-        uses: nttld/setup-ndk@v1
-        with:
-          ndk-version: r29
-          link-to-sdk: true
-      - name: Assemble Mojolauncher full release
-        working-directory: mojo
-        run: ./gradlew :app_mojo:assembleFullRelease
-      - name: Upload Mojolauncher release APK
+      - name: Accept licenses and install Android build packages
+        run: |
+          yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null 2>&1 || true
+          $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" "ndk;25.2.9519653"
+      - name: Assemble PojavLauncher engine APK
+        working-directory: pojav
+        run: ./gradlew :app_pojavlauncher:assembleDebug
+      - name: Upload PojavLauncher engine APK
         uses: actions/upload-artifact@v4
         with:
-          name: Mojolauncher-justicia-h2-arm-compatible
-          path: mojo/app_mojo/build/outputs/apk/full/release/*.apk
+          name: litedirtLauncher-PojavLauncher-engine
+          path: |
+            pojav/app_pojavlauncher/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
