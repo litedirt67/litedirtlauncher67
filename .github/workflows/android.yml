@@ -66,8 +66,8 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  mojo-renderer:
-    runs-on: ubuntu-latest
+  zalith-launcher:
+    runs-on: ubuntu-22.04
     permissions:
       contents: write
     env:
@@ -80,19 +80,34 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Accept licenses and install Mojolauncher build packages
+      - name: Accept licenses and install Zalith build packages
         run: |
           yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null 2>&1 || true
-          $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.14206865"
-      - name: Assemble Mojolauncher full release
-        working-directory: engine
-        run: ./gradlew :app_mojo:assembleFullRelease
+          $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" "ndk;25.2.9519653"
+      - name: Download pinned Zalith Launcher source
+        run: |
+          mkdir -p zalith-src
+          curl --fail --location --retry 3 \
+            https://github.com/ZalithLauncher/ZalithLauncher/archive/6550846bb8e9496d8c83ed8b3b8d924a1e7b3e1d.zip \
+            --output zalith-source.zip
+          unzip -q zalith-source.zip -d zalith-src
+      - name: Build ARM64 litedirtLauncher APK
+        run: |
+          source_dir="$(find zalith-src -mindepth 1 -maxdepth 1 -type d -print -quit)"
+          test -n "$source_dir"
+          sed -i 's/^launcher_name=.*/launcher_name=litedirtLauncher/' "$source_dir/ZalithLauncher/gradle.properties"
+          sed -i 's/^launcher_app_name=.*/launcher_app_name=litedirtLauncher/' "$source_dir/ZalithLauncher/gradle.properties"
+          cd "$source_dir"
+          chmod +x gradlew
+          ./gradlew jre_lwjgl3glfw:build --no-daemon
+          ./gradlew ZalithLauncher:assembleDebug -Darch=arm64 --no-daemon
       - name: Verify APK size and stage direct download
         id: apk
         run: |
-          mapfile -t apks < <(find engine/app_mojo/build/outputs/apk/full/release -maxdepth 1 -type f -name '*.apk' -print)
+          source_dir="$(find zalith-src -mindepth 1 -maxdepth 1 -type d -print -quit)"
+          mapfile -t apks < <(find "$source_dir/ZalithLauncher/build/outputs/apk/debug" -maxdepth 1 -type f -name '*.apk' -print)
           if [ "${#apks[@]}" -ne 1 ]; then
-            echo "Expected exactly one universal APK, found ${#apks[@]}" >&2
+            echo "Expected exactly one ARM64 APK, found ${#apks[@]}" >&2
             exit 1
           fi
           apk="${apks[0]}"
@@ -103,12 +118,12 @@ jobs:
             exit 1
           fi
           mkdir -p release
-          cp "$apk" release/litedirtLauncher-Mojolauncher-arm.apk
+          cp "$apk" release/litedirtLauncher-1.4.1.4-arm64-v8a.apk
       - name: Publish direct APK download
         if: github.event_name == 'workflow_dispatch'
         run: |
-          tag="litedirtlauncher-${GITHUB_RUN_NUMBER}"
-          gh release create "$tag" release/litedirtLauncher-Mojolauncher-arm.apk \
+          tag="litedirtlauncher-zalith-1.4.1.4-${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" release/litedirtLauncher-1.4.1.4-arm64-v8a.apk \
             --repo "$GITHUB_REPOSITORY" \
-            --title "litedirtLauncher Mojolauncher ARM build ${GITHUB_RUN_NUMBER}" \
-            --notes "Direct APK asset (not an Actions ZIP). Built from Mojolauncher justice-h2 source. Verify the upstream license and compatibility notes before distribution."
+            --title "litedirtLauncher 1.4.1.4 ARM64 build" \
+            --notes "Direct ARM64 APK download (not an Actions ZIP). Built from Zalith Launcher source commit 6550846bb8e9496d8c83ed8b3b8d924a1e7b3e1d with the app display name changed to litedirtLauncher. This debug-signed build retains the upstream Android application ID with a .debug suffix. Zalith Launcher is GPL-3.0; source: https://github.com/ZalithLauncher/ZalithLauncher/tree/6550846bb8e9496d8c83ed8b3b8d924a1e7b3e1d . Corresponding build workflow and name changes: https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/.github/workflows/android.yml"

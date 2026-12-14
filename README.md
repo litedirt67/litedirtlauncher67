@@ -1,43 +1,19 @@
 # litedirtLauncher
 
-A custom Android Minecraft Java launcher project combining the litedirtLauncher/Zalith-inspired interface with Pojav-compatible runtime source and Mojolauncher's Mesa/LTW renderer stack.
+An Android launcher for Minecraft: Java Edition, built from the open-source Zalith Launcher 1.4.1.4 project and branded with the `litedirtLauncher` app name.
 
-## APK downloads
+## Direct APK download
 
-The litedirtLauncher UI and Pojav engine builds remain available as GitHub Actions artifacts (download ZIP, then extract the APK). For Mojolauncher, manually run the **Android builds** workflow: when its APK is at least 100,000,000 bytes, CI publishes a GitHub Release with a direct `.apk` asset, avoiding the Actions artifact ZIP wrapper. CI refuses to publish a smaller file; it does not pad APKs to meet the size threshold. GitHub Releases can be downloaded directly as APK files.
+Run the **Android builds** workflow manually to build the ARM64 (`arm64-v8a`) APK. CI checks the actual APK size and publishes a direct `.apk` asset in a GitHub Release only when it is at least 100,000,000 bytes. It does not pad smaller files. The release asset is the APK itself, not an Actions ZIP.
 
-## Engine and renderer tracks
+This is a debug-signed build for direct installation/testing, not a Play Store release. Its application ID retains Zalith's upstream ID with a `.debug` suffix. The app includes Zalith's launcher/runtime features; the separate litedirt UI workflow is still a visual prototype and is not the engine-backed release.
 
-- **PojavLauncher engine** builds the upstream PojavLauncher `v3_openjdk` source.
-- **Mojolauncher renderer** builds Mojolauncher's `v3_openjdk` source with Mesa 26.3, LTW shader improvements, NeoForge startup fixes, and 26.4 support.
-- **litedirtLauncher UI** provides the dark green launcher interface, profiles, version navigation, library views, and settings.
+## Source and licenses
 
-The Mojolauncher APK must be at least 100,000,000 bytes for a direct release. Its exact build size can vary. CI APKs are unsigned/debug variants unless a project-owned keystore is configured.
+The ARM64 build uses Zalith Launcher source commit [`6550846`](https://github.com/ZalithLauncher/ZalithLauncher/tree/6550846bb8e9496d8c83ed8b3b8d924a1e7b3e1d), licensed under GPL-3.0. The CI workflow applies the two app-name changes and builds the APK. The complete upstream source and license are available at that commit; this repository contains the corresponding build workflow.
 
-## Renderer recommendation
+The repository also contains the original litedirtLauncher UI scaffold under the MIT License ([LICENSE](LICENSE)), PojavLauncher engine build workflow, and Mojolauncher source under its upstream license. Those are separate from the direct Zalith-based APK build.
 
-- **Recommended: Turnip + Vulkan** for Qualcomm Adreno GPUs.
-- Mojolauncher's Mesa/LTW renderer stack remains available for compatibility.
+## GPU renderer
 
-## Mods and resource packs
-
-The screenshots-inspired UI has entry points for mods, modpacks, resource packs, worlds, and shader packs. Marketplace cards are currently preview data; engine-backed downloads and instance file management are not integrated yet.
-
-## Upstream projects
-
-- [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher)
-- [MojoLauncher](https://github.com/MojoLauncher/MojoLauncher)
-- [Zalith Launcher](https://github.com/ZalithLauncher/ZalithLauncher)
-
-The original litedirtLauncher UI scaffold is under the MIT License; see [LICENSE](LICENSE). Integrated engine code remains subject to upstream LGPL/GPL licenses and notices.
-
-## justice-h2 Mojolauncher engine source
-
-The `engine/` directory contains the Mojolauncher justicia-h2 Android source archive supplied for this project, including native submodule sources for GLFW, Mojo exec, SDL, and NoBlocklist. Build it from:
-
-```sh
-cd engine
-./gradlew :app_mojo:assembleFullRelease
-```
-
-This source retains Mojolauncher's upstream LGPL-3.0 license and build identity until a separately authorized rebrand/signing integration is added.
+Zalith supports renderer plugins and Vulkan-based renderer options. Turnip is commonly recommended for Qualcomm Adreno devices; actual compatibility depends on device, driver, and Minecraft version.
