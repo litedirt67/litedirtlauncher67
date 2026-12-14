@@ -12,7 +12,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.unit.dp
 
 internal val Ink = Color(0xFF101411)
 internal val Panel = Color(0xFF1A211C)
@@ -58,6 +57,7 @@ private fun LauncherApp() {
     ) {
         Scaffold(
             containerColor = Ink,
+            topBar = { ZalithTopBar("litedirtLauncher") },
             bottomBar = {
                 NavigationBar(containerColor = Panel) {
                     Destination.entries.forEach { item ->
@@ -78,66 +78,38 @@ private fun LauncherApp() {
                 }
             },
         ) { padding ->
-            Column(Modifier.fillMaxSize().padding(padding)) {
-                Header(playerName, onProfileClick = { dialog = ActiveDialog.Profile })
-                Box(Modifier.fillMaxSize()) {
-                    when (destination) {
-                        Destination.Home -> HomeScreen(
-                            playerName = playerName,
-                            selectedVersion = selectedVersion,
-                            onVersionClick = { dialog = ActiveDialog.Version },
-                            onLaunchClick = { dialog = ActiveDialog.Launch },
-                            onVersionsClick = { destination = Destination.Versions },
-                            onLibraryClick = { destination = Destination.Library },
-                        )
-                        Destination.Versions -> VersionsScreen(selectedVersion) { selectedVersion = it }
-                        Destination.Library -> LibraryScreen { destination = Destination.Versions }
-                        Destination.Settings -> SettingsScreen(
-                            keepSignedIn = keepSignedIn,
-                            onKeepSignedInChange = { keepSignedIn = it },
-                            notifications = notifications,
-                            onNotificationsChange = { notifications = it },
-                        )
-                    }
+            Box(Modifier.fillMaxSize().padding(padding)) {
+                when (destination) {
+                    Destination.Home -> HomeScreen(
+                        playerName = playerName,
+                        selectedVersion = selectedVersion,
+                        onVersionClick = { destination = Destination.Versions },
+                        onLaunchClick = { dialog = ActiveDialog.Launch },
+                        onVersionsClick = { destination = Destination.Versions },
+                        onLibraryClick = { destination = Destination.Library },
+                    )
+                    Destination.Versions -> ZalithVersionScreen { selectedVersion = it }
+                    Destination.Library -> ZalithModInstallScreen { destination = Destination.Home }
+                    Destination.Settings -> SettingsScreen(
+                        keepSignedIn = keepSignedIn,
+                        onKeepSignedInChange = { keepSignedIn = it },
+                        notifications = notifications,
+                        onNotificationsChange = { notifications = it },
+                    )
                 }
             }
         }
 
         when (dialog) {
-            ActiveDialog.Version -> AlertDialog(
-                onDismissRequest = { dialog = null },
-                title = { Text("Choose a version") },
-                text = {
-                    Column {
-                        Versions.forEach { version ->
-                            TextButton(
-                                onClick = { selectedVersion = version; dialog = null },
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
-                                Text(version, modifier = Modifier.weight(1f))
-                                if (version == selectedVersion) Icon(Icons.Filled.Check, contentDescription = "Selected")
-                            }
-                        }
-                        Text("Preview profiles only — game files are not installed yet.", color = Muted)
-                    }
-                },
-                confirmButton = { TextButton(onClick = { dialog = null }) { Text("Close") } },
-                containerColor = PanelRaised,
-            )
-            ActiveDialog.Profile -> ProfileDialog(
-                currentName = playerName,
-                onDismiss = { dialog = null },
-                onSave = { playerName = it.trim().ifBlank { "Player" }; dialog = null },
-            )
             ActiveDialog.Launch -> AlertDialog(
                 onDismissRequest = { dialog = null },
-                title = { Text("Launcher engine not connected") },
-                text = {
-                    Text("This is the new litedirtLauncher interface. Pojav-compatible runtime and account integration still need to be added before games can launch.")
-                },
-                confirmButton = { TextButton(onClick = { dialog = null }) { Text("Got it") } },
+                title = { Text("Turnip renderer recommended") },
+                text = { Text("Turnip + Vulkan is recommended for Adreno. Mojolauncher Mesa/LTW remains the compatibility fallback. Full runtime launch integration is still in progress.") },
+                confirmButton = { TextButton(onClick = { dialog = null }) { Text("Continue") } },
                 containerColor = PanelRaised,
             )
+            ActiveDialog.Profile -> ProfileDialog(currentName = playerName, onDismiss = { dialog = null }, onSave = { playerName = it.trim().ifBlank { "Player" }; dialog = null })
+            ActiveDialog.Version -> Unit
             null -> Unit
         }
     }
