@@ -40,8 +40,7 @@ jobs:
       ANDROID_HOME: /usr/local/lib/android/sdk
     steps:
       - name: Checkout PojavLauncher v3_openjdk source
-        run: |
-          git clone --depth 1 --recursive --branch v3_openjdk https://github.com/PojavLauncherTeam/PojavLauncher.git pojav
+        run: git clone --depth 1 --recursive --branch v3_openjdk https://github.com/PojavLauncherTeam/PojavLauncher.git pojav
       - name: Setup Java 8 toolchain
         uses: actions/setup-java@v4
         with:
@@ -63,7 +62,33 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: litedirtLauncher-PojavLauncher-engine
-          path: |
-            pojav/app_pojavlauncher/build/outputs/apk/debug/*.apk
+          path: pojav/app_pojavlauncher/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  mojo-renderer:
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+      ANDROID_HOME: /usr/local/lib/android/sdk
+    steps:
+      - name: Checkout Mojolauncher justicia-h2 source
+        run: git clone --depth 1 --recursive --branch v3_openjdk https://github.com/MojoLauncher/MojoLauncher.git mojo
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Accept licenses and install Mojolauncher build packages
+        run: |
+          yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null 2>&1 || true
+          $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.14206865"
+      - name: Assemble Mojolauncher full release
+        working-directory: mojo
+        run: ./gradlew :app_mojo:assembleFullRelease
+      - name: Upload Mojolauncher Mesa LTW renderer APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: litedirtLauncher-Mojolauncher-Mesa-LTW-Renderer
+          path: mojo/app_mojo/build/outputs/apk/full/release/*.apk
           if-no-files-found: error
           retention-days: 14
