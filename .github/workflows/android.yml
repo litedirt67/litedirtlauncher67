@@ -67,6 +67,7 @@ jobs:
           retention-days: 14
 
   zalith-launcher:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-22.04
     permissions:
       contents: write
@@ -91,7 +92,7 @@ jobs:
             https://github.com/ZalithLauncher/ZalithLauncher/archive/6550846bb8e9496d8c83ed8b3b8d924a1e7b3e1d.zip \
             --output zalith-source.zip
           unzip -q zalith-source.zip -d zalith-src
-      - name: Build ARM64 litedirtLauncher APK
+      - name: Build and verify ABI APKs
         run: |
           source_dir="$(find zalith-src -mindepth 1 -maxdepth 1 -type d -print -quit)"
           test -n "$source_dir"
@@ -100,34 +101,34 @@ jobs:
           cd "$source_dir"
           chmod +x gradlew
           ./gradlew jre_lwjgl3glfw:build --no-daemon
-          ./gradlew ZalithLauncher:assembleDebug -Darch=arm64 --no-daemon
-      - name: Verify APK size and stage direct download
-        id: apk
-        run: |
-          source_dir="$(find zalith-src -mindepth 1 -maxdepth 1 -type d -print -quit)"
-          mapfile -t apks < <(find "$source_dir/ZalithLauncher/build/outputs/apk/debug" -maxdepth 1 -type f -name '*.apk' -print)
-          if [ "${#apks[@]}" -ne 1 ]; then
-            echo "Expected exactly one ARM64 APK, found ${#apks[@]}" >&2
-            exit 1
-          fi
-          apk="${apks[0]}"
-          bytes=$(stat -c '%s' "$apk")
-          echo "Built APK: $apk ($bytes bytes)"
-          if [ "$bytes" -lt 100000000 ]; then
-            echo "APK is below the requested 100,000,000-byte minimum; refusing to publish an undersized release." >&2
-            exit 1
-          fi
-          if [ "$bytes" -gt 300000000 ]; then
-            echo "APK exceeds the requested 300,000,000-byte maximum; refusing to publish an oversized release." >&2
-            exit 1
-          fi
-          mkdir -p release
-          cp "$apk" release/litedirtLauncher-1.4.1.4-arm64-v8a.apk
-      - name: Publish direct APK download
-        if: github.event_name == 'workflow_dispatch'
+          mkdir -p "$GITHUB_WORKSPACE/release"
+          for arch in arm64 arm x86 x86_64 all; do
+            ./gradlew --no-daemon -Darch="$arch" clean ZalithLauncher:assembleDebug
+            mapfile -t apks < <(find ZalithLauncher/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' -print)
+            if [ "${#apks[@]}" -ne 1 ]; then
+              echo "Expected exactly one APK for $arch, found ${#apks[@]}" >&2
+              exit 1
+            fi
+            apk="${apks[0]}"
+            bytes=$(stat -c '%s' "$apk")
+            echo "Built $arch APK: $apk ($bytes bytes)"
+            if [ "$bytes" -lt 100000000 ] || [ "$bytes" -gt 300000000 ]; then
+              echo "APK size must be between 100,000,000 and 300,000,000 bytes; refusing to publish $arch." >&2
+              exit 1
+            fi
+            case "$arch" in
+              arm64) filename="litedirtLauncher-1.4.1.4-arm64-v8a.apk" ;;
+              arm) filename="litedirtLauncher-1.4.1.4-armeabi-v7a.apk" ;;
+              x86) filename="litedirtLauncher-1.4.1.4-x86.apk" ;;
+              x86_64) filename="litedirtLauncher-1.4.1.4-x86_64.apk" ;;
+              all) filename="litedirtLauncher-1.4.1.4.apk" ;;
+            esac
+            cp "$apk" "$GITHUB_WORKSPACE/release/$filename"
+          done
+      - name: Publish direct APK downloads
         run: |
           tag="litedirtlauncher-zalith-1.4.1.4-${GITHUB_RUN_NUMBER}"
-          gh release create "$tag" release/litedirtLauncher-1.4.1.4-arm64-v8a.apk \
+          gh release create "$tag" release/*.apk \
             --repo "$GITHUB_REPOSITORY" \
-            --title "litedirtLauncher 1.4.1.4 ARM64 build" \
-            --notes "Direct ARM64 APK download (not an Actions ZIP). The build is published only when it is between 100,000,000 and 300,000,000 bytes. Built from Zalith Launcher source commit 6550846bb8e9496d8c83ed8b3b8d924a1e7b3e1d with the app display name changed to litedirtLauncher. This debug-signed build retains the upstream Android application ID with a .debug suffix. Zalith Launcher is GPL-3.0; source: https://github.com/ZalithLauncher/ZalithLauncher/tree/6550846bb8e9496d8c83ed8b3b8d924a1e7b3e1d . Corresponding build workflow and name changes: https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/.github/workflows/android.yml"
+            --title "litedirtLauncher 1.4.1.4" \
+            --notes "Direct APK assets for ARM64, ARMv7, x86, x86_64, and universal builds (not Actions ZIPs). Each APK is published only when it is between 100,000,000 and 300,000,000 bytes. Built from Zalith Launcher source commit 6550846bb8e9496d8c83ed8b3b8d924a1e7b3e1d with the app display name changed to litedirtLauncher. These debug-signed builds retain the upstream Android application ID with a .debug suffix. Zalith Launcher is GPL-3.0; source: https://github.com/ZalithLauncher/ZalithLauncher/tree/6550846bb8e9496d8c83ed8b3b8d924a1e7b3e1d . Corresponding build workflow and name changes: https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/.github/workflows/android.yml"
