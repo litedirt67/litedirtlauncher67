@@ -75,8 +75,7 @@ jobs:
       ANDROID_HOME: /usr/local/lib/android/sdk
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Checkout Mojolauncher justicia-h2 source
-        run: git clone --depth 1 --recursive --branch v3_openjdk https://github.com/MojoLauncher/MojoLauncher.git mojo
+      - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -86,12 +85,12 @@ jobs:
           yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null 2>&1 || true
           $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.14206865"
       - name: Assemble Mojolauncher full release
-        working-directory: mojo
+        working-directory: engine
         run: ./gradlew :app_mojo:assembleFullRelease
       - name: Verify APK size and stage direct download
         id: apk
         run: |
-          mapfile -t apks < <(find mojo/app_mojo/build/outputs/apk/full/release -maxdepth 1 -type f -name '*.apk' -print)
+          mapfile -t apks < <(find engine/app_mojo/build/outputs/apk/full/release -maxdepth 1 -type f -name '*.apk' -print)
           if [ "${#apks[@]}" -ne 1 ]; then
             echo "Expected exactly one universal APK, found ${#apks[@]}" >&2
             exit 1
