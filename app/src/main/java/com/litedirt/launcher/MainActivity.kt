@@ -34,7 +34,7 @@ private enum class Destination(val label: String, val icon: ImageVector) {
     Settings("Settings", Icons.Filled.Settings),
 }
 
-private enum class ActiveDialog { Version, Profile, Launch }
+private enum class ActiveDialog { Launch }
 
 @Composable
 private fun LauncherApp() {
@@ -89,7 +89,7 @@ private fun LauncherApp() {
                         onLibraryClick = { destination = Destination.Library },
                     )
                     Destination.Versions -> ZalithVersionScreen { selectedVersion = it }
-                    Destination.Library -> ZalithModInstallScreen { destination = Destination.Home }
+                    Destination.Library -> ZalithDownloadScreen()
                     Destination.Settings -> SettingsScreen(
                         keepSignedIn = keepSignedIn,
                         onKeepSignedInChange = { keepSignedIn = it },
@@ -108,8 +108,6 @@ private fun LauncherApp() {
                 confirmButton = { TextButton(onClick = { dialog = null }) { Text("Continue") } },
                 containerColor = PanelRaised,
             )
-            ActiveDialog.Profile -> ProfileDialog(currentName = playerName, onDismiss = { dialog = null }, onSave = { playerName = it.trim().ifBlank { "Player" }; dialog = null })
-            ActiveDialog.Version -> Unit
             null -> Unit
         }
     }
