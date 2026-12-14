@@ -4,7 +4,7 @@ An Android launcher for Minecraft: Java Edition, built from the open-source Zali
 
 ## Direct APK download
 
-Run the **Android builds** workflow manually to build the ARM64 (`arm64-v8a`) APK. CI checks the actual APK size and publishes a direct `.apk` asset in a GitHub Release only when it is at least 100,000,000 bytes. It does not pad smaller files. The release asset is the APK itself, not an Actions ZIP.
+Run the **Android builds** workflow manually to build the ARM64 (`arm64-v8a`) APK. CI publishes a direct `.apk` asset in a GitHub Release only when the actual APK is between 100,000,000 and 300,000,000 bytes. It does not pad or otherwise alter the file to meet the limits. The release asset is the APK itself, not an Actions ZIP.
 
 This is a debug-signed build for direct installation/testing, not a Play Store release. Its application ID retains Zalith's upstream ID with a `.debug` suffix. The app includes Zalith's launcher/runtime features; the separate litedirt UI workflow is still a visual prototype and is not the engine-backed release.
 

@@ -117,6 +117,10 @@ jobs:
             echo "APK is below the requested 100,000,000-byte minimum; refusing to publish an undersized release." >&2
             exit 1
           fi
+          if [ "$bytes" -gt 300000000 ]; then
+            echo "APK exceeds the requested 300,000,000-byte maximum; refusing to publish an oversized release." >&2
+            exit 1
+          fi
           mkdir -p release
           cp "$apk" release/litedirtLauncher-1.4.1.4-arm64-v8a.apk
       - name: Publish direct APK download
@@ -126,4 +130,4 @@ jobs:
           gh release create "$tag" release/litedirtLauncher-1.4.1.4-arm64-v8a.apk \
             --repo "$GITHUB_REPOSITORY" \
             --title "litedirtLauncher 1.4.1.4 ARM64 build" \
-            --notes "Direct ARM64 APK download (not an Actions ZIP). Built from Zalith Launcher source commit 6550846bb8e9496d8c83ed8b3b8d924a1e7b3e1d with the app display name changed to litedirtLauncher. This debug-signed build retains the upstream Android application ID with a .debug suffix. Zalith Launcher is GPL-3.0; source: https://github.com/ZalithLauncher/ZalithLauncher/tree/6550846bb8e9496d8c83ed8b3b8d924a1e7b3e1d . Corresponding build workflow and name changes: https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/.github/workflows/android.yml"
+            --notes "Direct ARM64 APK download (not an Actions ZIP). The build is published only when it is between 100,000,000 and 300,000,000 bytes. Built from Zalith Launcher source commit 6550846bb8e9496d8c83ed8b3b8d924a1e7b3e1d with the app display name changed to litedirtLauncher. This debug-signed build retains the upstream Android application ID with a .debug suffix. Zalith Launcher is GPL-3.0; source: https://github.com/ZalithLauncher/ZalithLauncher/tree/6550846bb8e9496d8c83ed8b3b8d924a1e7b3e1d . Corresponding build workflow and name changes: https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/.github/workflows/android.yml"
