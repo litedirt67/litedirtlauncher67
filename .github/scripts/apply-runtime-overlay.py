@@ -302,7 +302,7 @@ def main() -> None:
         [
             (
                 "import com.movtery.zalithlauncher.utils.path.PathManager",
-                "import com.movtery.zalithlauncher.utils.JREUtils\nimport com.movtery.zalithlauncher.utils.path.PathManager",
+                "import net.kdt.pojavlaunch.utils.JREUtils\nimport com.movtery.zalithlauncher.utils.path.PathManager",
                 "LTW GLES capability import",
             ),
             (
