@@ -145,7 +145,7 @@ internal fun DashboardScreen(
                     "WindUI preview · runtime connection in progress",
                     color = Muted,
                     fontSize = 10.sp,
-                    modifier = Modifier.align(Alignment.BottomCenter).padding(top = 5.dp),
+                    modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 5.dp),
                 )
             }
         }

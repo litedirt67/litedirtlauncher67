@@ -3,6 +3,7 @@ package com.litedirt.launcher
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,6 +33,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -215,7 +219,7 @@ private fun Sidebar(
                 Spacer(Modifier.height(9.dp))
                 Text("LiteDirtLauncher", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 17.sp)
                 Spacer(Modifier.height(15.dp))
-                androidx.compose.foundation.layout.HorizontalDivider(color = Color(0x447F90A0))
+                Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0x447F90A0)))
             }
             Destination.entries.forEach { item ->
                 val active = item == selected
