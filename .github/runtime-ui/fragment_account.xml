@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF101820"
+    android:orientation="horizontal"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:id="@+id/account_menu"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="2"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/account_type_layout"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:background="@drawable/litedirt_panel"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp">
+
+            <com.angcyo.tablayout.DslTabLayout
+                android:id="@+id/account_type_tab"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/litedirt_surface"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="6dp"
+                app:tab_deselect_color="#FFB7C9CC"
+                app:tab_select_color="#FFF4F8F9"
+                app:tab_indicator_enable_flow="true"
+                app:tab_indicator_drawable="@drawable/litedirt_tab_indicator">
+
+                <TextView
+                    android:id="@+id/add_microsoft_account"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:paddingHorizontal="12dp"
+                    android:text="＋  MICROSOFT"
+                    android:textColor="#FFEAF3F4"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/add_local_account"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:paddingHorizontal="12dp"
+                    android:text="＋  OFFLINE"
+                    android:textColor="#FFEAF3F4"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </com.angcyo.tablayout.DslTabLayout>
+
+            <ImageView
+                android:id="@+id/add_server"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/litedirt_header_action"
+                android:padding="8dp"
+                android:src="@drawable/ic_more"
+                app:tint="#FFEAF3F4" />
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/accounts_recycler"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="12dp"
+            android:layout_weight="1"
+            android:background="@drawable/litedirt_panel"
+            android:clipToPadding="false"
+            android:padding="12dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/operation_layout"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="12dp"
+        android:layout_weight="0.88"
+        android:background="@drawable/litedirt_panel"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="PLAYER IDENTITY"
+            android:textColor="#FF8CC6C4"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+        <include
+            android:id="@+id/view_account"
+            layout="@layout/view_account"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" />
+
+        <com.movtery.zalithlauncher.ui.view.AnimButton
+            android:id="@+id/return_button"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="#FF24404A"
+            android:text="BACK TO HOME"
+            android:textColor="#FFF1F6F7"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

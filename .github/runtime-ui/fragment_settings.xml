@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF101820"
+    android:orientation="horizontal"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:id="@+id/settings_layout"
+        android:layout_width="204dp"
+        android:layout_height="match_parent"
+        android:background="@drawable/litedirt_panel"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:gravity="center_vertical"
+            android:paddingStart="8dp"
+            android:text="PREFERENCES"
+            android:textColor="#FF8CC6C4"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+        <com.angcyo.tablayout.DslTabLayout
+            android:id="@+id/settings_tab"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/litedirt_surface"
+            android:orientation="vertical"
+            android:padding="5dp"
+            app:tab_deselect_color="#FFAAC0C3"
+            app:tab_select_color="#FFF1F6F7"
+            app:tab_indicator_enable_flow="true"
+            app:tab_indicator_drawable="@drawable/litedirt_tab_indicator"
+            app:tab_orientation="VERTICAL">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
+                android:text="DISPLAY"
+                android:textColor="#FFEAF3F4"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
+                android:text="CONTROLS"
+                android:textColor="#FFEAF3F4"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
+                android:text="GAME"
+                android:textColor="#FFEAF3F4"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
+                android:text="LAUNCHER"
+                android:textColor="#FFEAF3F4"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
+                android:text="ADVANCED"
+                android:textColor="#FFEAF3F4"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </com.angcyo.tablayout.DslTabLayout>
+    </LinearLayout>
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/settings_viewpager"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:background="@drawable/litedirt_panel" />
+</LinearLayout>

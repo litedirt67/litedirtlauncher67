@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#101820">
+
+    <ImageView
+        android:id="@+id/background_view"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:alpha="0.08"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/navigation_rail"
+        android:layout_width="166dp"
+        android:layout_height="0dp"
+        android:background="#15232D"
+        android:elevation="4dp"
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="14dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="7dp">
+
+            <ImageView
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:contentDescription="LiteDirtLauncher"
+                android:src="@drawable/litedirt_launcher_mark" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="LiteDirt"
+                    android:textColor="#FFF4F8F9"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.08"
+                    android:text="JAVA / ANDROID"
+                    android:textColor="#FF83B7BB"
+                    android:textSize="8sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginHorizontal="6dp"
+            android:layout_marginVertical="14dp"
+            android:background="#263D48" />
+
+        <TextView
+            android:id="@+id/nav_home"
+            style="@style/LiteDirtNavigationItem"
+            android:drawableStart="@drawable/litedirt_nav_home"
+            android:text="@string/litedirt_nav_home" />
+
+        <TextView
+            android:id="@+id/nav_anarchy"
+            style="@style/LiteDirtNavigationItem"
+            android:drawableStart="@drawable/litedirt_nav_anarchy"
+            android:text="@string/litedirt_nav_anarchy" />
+
+        <TextView
+            android:id="@+id/nav_versions"
+            style="@style/LiteDirtNavigationItem"
+            android:drawableStart="@drawable/litedirt_nav_versions"
+            android:text="@string/litedirt_nav_versions" />
+
+        <TextView
+            android:id="@+id/nav_mods"
+            style="@style/LiteDirtNavigationItem"
+            android:drawableStart="@drawable/litedirt_nav_mods"
+            android:text="@string/litedirt_nav_mods" />
+
+        <TextView
+            android:id="@+id/nav_accounts"
+            style="@style/LiteDirtNavigationItem"
+            android:drawableStart="@drawable/litedirt_nav_accounts"
+            android:text="@string/litedirt_nav_accounts" />
+
+        <TextView
+            android:id="@+id/nav_settings"
+            style="@style/LiteDirtNavigationItem"
+            android:drawableStart="@drawable/litedirt_nav_settings"
+            android:text="@string/litedirt_nav_settings" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="8dp"
+            android:text="BUILT FOR YOUR WORLD"
+            android:textColor="#FF71919B"
+            android:textSize="8sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/top_layout"
+        android:layout_width="0dp"
+        android:layout_height="54dp"
+        android:background="#FF1E5962"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingEnd="12dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/navigation_rail"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.movtery.zalithlauncher.ui.view.AnimTextView
+            android:id="@+id/app_title_text"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:letterSpacing="0.04"
+            android:text="LITEDIRT  /  JAVA EDITION"
+            android:textColor="#FFFFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/download_button"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/litedirt_header_action"
+            android:contentDescription="Downloads"
+            android:padding="11dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_download"
+            app:tint="#FFFFFFFF" />
+
+        <ImageButton
+            android:id="@+id/setting_button"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/litedirt_header_action"
+            android:contentDescription="Launcher settings"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_menu_settings"
+            app:tint="#FFFFFFFF" />
+    </LinearLayout>
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/container_fragment"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#FF101820"
+        app:layout_constraintBottom_toTopOf="@id/progress_layout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/navigation_rail"
+        app:layout_constraintTop_toBottomOf="@id/top_layout" />
+
+    <View
+        android:id="@+id/progress_shadowView"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:background="#FF29414B"
+        app:layout_constraintBottom_toTopOf="@id/progress_layout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/navigation_rail" />
+
+    <com.kdt.mcgui.ProgressLayout
+        android:id="@+id/progress_layout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="#FF15232D"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/navigation_rail" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/notice_layout"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="28dp"
+        android:background="@drawable/litedirt_panel"
+        android:elevation="12dp"
+        android:padding="18dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_percent="0.62"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.62">
+
+        <TextView
+            android:id="@+id/notice_title_view"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:textColor="#FFF4F8F9"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ScrollView
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"
+            app:layout_constraintBottom_toTopOf="@id/notice_date_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/notice_title_view">
+
+            <TextView
+                android:id="@+id/notice_message_view"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#FFD5E1E4"
+                android:textIsSelectable="true"
+                android:textSize="13sp" />
+        </ScrollView>
+
+        <TextView
+            android:id="@+id/notice_date_view"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:textColor="#FF83B7BB"
+            android:textSize="11sp"
+            app:layout_constraintBottom_toTopOf="@id/notice_got_button"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <Button
+            android:id="@+id/notice_got_button"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:backgroundTint="#FF64C2B3"
+            android:text="GOT IT"
+            android:textColor="#FF10242B"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <View
+        android:id="@+id/hair"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:visibility="gone" />
+</androidx.constraintlayout.widget.ConstraintLayout>

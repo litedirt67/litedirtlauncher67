@@ -28,7 +28,7 @@
             android:layout_height="wrap_content"
             android:letterSpacing="0.12"
             android:text="LITEDIRT LAUNCHER  /  JAVA EDITION"
-            android:textColor="#FFB8DDF4"
+            android:textColor="#FF64C2B3"
             android:textSize="11sp"
             android:textStyle="bold" />
 
@@ -47,7 +47,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="16dp"
             android:text="A focused launcher for Java Edition. Pick a profile, tune the essentials, and play."
-            android:textColor="#FFAFBEC9"
+            android:textColor="#FF9FB2B1"
             android:textSize="13sp" />
 
         <TextView
@@ -55,7 +55,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
             android:text="QUICK TOOLS"
-            android:textColor="#FF9FB2C1"
+            android:textColor="#FF80A7AA"
             android:textSize="10sp"
             android:textStyle="bold" />
 
@@ -88,7 +88,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="01  /  INSTALL"
-                        android:textColor="#FFB8DDF4"
+                        android:textColor="#FF64C2B3"
                         android:textSize="10sp"
                         android:textStyle="bold" />
 
@@ -106,7 +106,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="Install a version or loader"
-                        android:textColor="#FFAFBEC9"
+                        android:textColor="#FF9FB2B1"
                         android:textSize="11sp" />
                 </LinearLayout>
 
@@ -127,7 +127,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="02  /  CONTROLS"
-                        android:textColor="#FFB8DDF4"
+                        android:textColor="#FF64C2B3"
                         android:textSize="10sp"
                         android:textStyle="bold" />
 
@@ -145,7 +145,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="Adjust on-screen controls"
-                        android:textColor="#FFAFBEC9"
+                        android:textColor="#FF9FB2B1"
                         android:textSize="11sp" />
                 </LinearLayout>
             </LinearLayout>
@@ -174,7 +174,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="03  /  FILES"
-                        android:textColor="#FFB8DDF4"
+                        android:textColor="#FF64C2B3"
                         android:textSize="10sp"
                         android:textStyle="bold" />
 
@@ -192,7 +192,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="Open saves and files"
-                        android:textColor="#FFAFBEC9"
+                        android:textColor="#FF9FB2B1"
                         android:textSize="11sp" />
                 </LinearLayout>
 
@@ -213,7 +213,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="04  /  SUPPORT"
-                        android:textColor="#FFB8DDF4"
+                        android:textColor="#FF64C2B3"
                         android:textSize="10sp"
                         android:textStyle="bold" />
 
@@ -231,7 +231,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="Help diagnose a problem"
-                        android:textColor="#FFAFBEC9"
+                        android:textColor="#FF9FB2B1"
                         android:textSize="11sp" />
                 </LinearLayout>
             </LinearLayout>
@@ -296,7 +296,7 @@
                 android:paddingHorizontal="10dp"
                 android:paddingVertical="6dp"
                 android:text="JAVA EDITION"
-                android:textColor="#FFB8DDF4"
+                android:textColor="#FF64C2B3"
                 android:textSize="9sp"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -308,7 +308,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="22dp"
                 android:text="ACTIVE ACCOUNT"
-                android:textColor="#FF9FB2C1"
+                android:textColor="#FF80A7AA"
                 android:textSize="10sp"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -329,7 +329,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:text="SELECTED VERSION"
-                android:textColor="#FF9FB2C1"
+                android:textColor="#FF80A7AA"
                 android:textSize="10sp"
                 android:textStyle="bold"
                 app:layout_constraintBottom_toTopOf="@id/version"
@@ -383,7 +383,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:singleLine="true"
-                        android:textColor="#FFAFBEC9"
+                        android:textColor="#FF9FB2B1"
                         android:textSize="10sp"
                         android:visibility="gone" />
                 </LinearLayout>
@@ -409,7 +409,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"
-                android:backgroundTint="#FFB8DDF4"
+                android:backgroundTint="#FF64C2B3"
                 android:minHeight="54dp"
                 android:text="@string/main_launch"
                 android:textAllCaps="true"

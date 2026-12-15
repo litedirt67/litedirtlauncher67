@@ -24,7 +24,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="LITEDIRT  /  FIELD PROFILE"
-            android:textColor="#FFC6DDF2"
+            android:textColor="#FF64C2B3"
             android:textSize="10sp"
             android:textStyle="bold" />
 
@@ -51,7 +51,7 @@
             android:layout_weight="1"
             android:gravity="bottom"
             android:text="No bundled cheats, exploit modules, or anti-cheat bypasses. Your saved address stays on this device; add it to Multiplayer after the game opens."
-            android:textColor="#FF91A2B1"
+            android:textColor="#FF9FB2B1"
             android:textSize="11sp" />
 
         <LinearLayout
@@ -66,9 +66,9 @@
                 android:layout_height="48dp"
                 android:layout_marginEnd="5dp"
                 android:layout_weight="1"
-                android:backgroundTint="#FFC6DDF2"
+                android:backgroundTint="#FF64C2B3"
                 android:text="PLAY SELECTED VERSION"
-                android:textColor="#FF111720"
+                android:textColor="#FF10242B"
                 android:textSize="11sp"
                 android:textStyle="bold" />
 
@@ -78,7 +78,7 @@
                 android:layout_height="48dp"
                 android:layout_marginStart="5dp"
                 android:layout_weight="1"
-                android:backgroundTint="#FF344658"
+                android:backgroundTint="#FF24404A"
                 android:text="VERSIONS"
                 android:textColor="#FFF2F6FA"
                 android:textSize="11sp"
@@ -103,7 +103,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="SERVER SHORTCUT"
-            android:textColor="#FFC6DDF2"
+            android:textColor="#FF64C2B3"
             android:textSize="10sp"
             android:textStyle="bold" />
 
@@ -118,7 +118,7 @@
             android:paddingHorizontal="12dp"
             android:singleLine="true"
             android:textColor="#FFF2F6FA"
-            android:textColorHint="#FF91A2B1"
+            android:textColorHint="#FF9FB2B1"
             android:textSize="13sp" />
 
         <LinearLayout
@@ -139,7 +139,7 @@
                 android:paddingHorizontal="12dp"
                 android:singleLine="true"
                 android:textColor="#FFF2F6FA"
-                android:textColorHint="#FF91A2B1"
+                android:textColorHint="#FF9FB2B1"
                 android:textSize="13sp" />
 
             <EditText
@@ -153,7 +153,7 @@
                 android:paddingHorizontal="10dp"
                 android:singleLine="true"
                 android:textColor="#FFF2F6FA"
-                android:textColorHint="#FF91A2B1"
+                android:textColorHint="#FF9FB2B1"
                 android:textSize="13sp" />
         </LinearLayout>
 
@@ -165,7 +165,7 @@
             android:layout_weight="1"
             android:gravity="center_vertical"
             android:text="The address is saved locally as a quick-connect note."
-            android:textColor="#FF91A2B1"
+            android:textColor="#FF9FB2B1"
             android:textSize="11sp" />
 
         <LinearLayout
@@ -179,7 +179,7 @@
                 android:layout_height="46dp"
                 android:layout_marginEnd="5dp"
                 android:layout_weight="1"
-                android:backgroundTint="#FF344658"
+                android:backgroundTint="#FF24404A"
                 android:text="SAVE ADDRESS"
                 android:textColor="#FFF2F6FA"
                 android:textSize="10sp" />
@@ -190,7 +190,7 @@
                 android:layout_height="46dp"
                 android:layout_marginStart="5dp"
                 android:layout_weight="1"
-                android:backgroundTint="#FF344658"
+                android:backgroundTint="#FF24404A"
                 android:text="COPY ADDRESS"
                 android:textColor="#FFF2F6FA"
                 android:textSize="10sp" />
@@ -201,7 +201,7 @@
                 android:layout_height="46dp"
                 android:layout_marginStart="10dp"
                 android:layout_weight="1"
-                android:backgroundTint="#FF344658"
+                android:backgroundTint="#FF24404A"
                 android:text="CLIENT MODS"
                 android:textColor="#FFF2F6FA"
                 android:textSize="10sp" />
