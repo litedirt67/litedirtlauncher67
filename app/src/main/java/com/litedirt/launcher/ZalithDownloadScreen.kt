@@ -16,10 +16,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -41,22 +43,23 @@ private data class LibraryItem(
 @Composable
 fun ZalithDownloadScreen() {
     var search by rememberSaveable { mutableStateOf("") }
-    var category by rememberSaveable { mutableStateOf("Mods") }
-    val categories = listOf("Mods", "Modpacks", "Packs", "Worlds", "Shaders")
+    var category by rememberSaveable { mutableStateOf("Installed Mods") }
+    val categories = listOf("Installed Mods", "Resource Packs", "Shaderpacks")
+    var enabledItems by remember { mutableStateOf(setOf("Sodium-NeoForge.jar", "IrisShaders.jar", "Lithium.jar", "FerriteCore.jar")) }
     val entries = listOf(
-        LibraryItem("Sodium", "MOD · CLIENT", "Mods", "Rendering optimization · Fabric / NeoForge", WindGlyph.Spark),
-        LibraryItem("Create", "MOD · CONTENT", "Mods", "Mechanical devices and moving contraptions", WindGlyph.Cube),
-        LibraryItem("Faithful", "RESOURCE PACK", "Packs", "Classic textures with a higher-resolution finish", WindGlyph.Folder),
-        LibraryItem("Complementary", "SHADER PACK", "Shaders", "Flexible visual style for supported renderers", WindGlyph.Shader),
-        LibraryItem("Cozy Survival", "WORLD", "Worlds", "A small survival starter world", WindGlyph.Globe),
-        LibraryItem("Performance Starter", "MODPACK", "Modpacks", "A lightweight client-side mod collection", WindGlyph.Mods),
+        LibraryItem("Sodium-NeoForge.jar", "MOD · CLIENT", "Installed Mods", "Rendering optimization · sample entry", WindGlyph.Spark),
+        LibraryItem("IrisShaders.jar", "MOD · SHADERS", "Installed Mods", "Shader support · sample entry", WindGlyph.Shader),
+        LibraryItem("Lithium.jar", "MOD · PERFORMANCE", "Installed Mods", "Game logic optimization · sample entry", WindGlyph.Cube),
+        LibraryItem("FerriteCore.jar", "MOD · MEMORY", "Installed Mods", "Memory optimization · sample entry", WindGlyph.Mods),
+        LibraryItem("Faithful", "RESOURCE PACK", "Resource Packs", "Classic textures · sample entry", WindGlyph.Folder),
+        LibraryItem("Complementary Reimagined", "SHADERPACK", "Shaderpacks", "Shader profile · sample entry", WindGlyph.Shader),
     )
 
     Column(
         Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 13.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        ScreenHeading("Mod management", "Browse mods, modpacks, resource packs, worlds, and shaders.")
+        ScreenHeading("Mods & Shaders", "Manage sample mods, resource packs, and shader profiles.")
         Row(
             Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -97,8 +100,8 @@ fun ZalithDownloadScreen() {
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("DISCOVER", color = Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.3.sp, modifier = Modifier.weight(1f))
-            GlassChip(label = { Text("DEMO CONTENT", fontSize = 9.sp, fontWeight = FontWeight.Bold) }, color = Violet, horizontalPadding = 8.dp)
+            Text("INSTALLED CONTENT", color = Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.3.sp, modifier = Modifier.weight(1f))
+            GlassChip(label = { Text("SAMPLE DATA", fontSize = 9.sp, fontWeight = FontWeight.Bold) }, color = Violet, horizontalPadding = 8.dp)
         }
         LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.weight(1f)) {
             items(entries.filter { item ->
@@ -123,7 +126,12 @@ fun ZalithDownloadScreen() {
                             Text(item.kind, color = Aqua, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp)
                             Text(item.detail, color = Muted, fontSize = 10.sp, lineHeight = 15.sp)
                         }
-                        WindGlyphIcon(WindGlyph.Chevron, Modifier.size(19.dp), Muted)
+                        Switch(
+                            checked = item.name in enabledItems,
+                            onCheckedChange = { enabled ->
+                                enabledItems = if (enabled) enabledItems + item.name else enabledItems - item.name
+                            },
+                        )
                     }
                 }
             }
@@ -132,7 +140,7 @@ fun ZalithDownloadScreen() {
             Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 WindGlyphIcon(WindGlyph.Spark, Modifier.size(17.dp), Violet)
                 Spacer(Modifier.width(8.dp))
-                Text("Browse and install actions are not connected in this preview.", color = Muted, fontSize = 10.sp, lineHeight = 15.sp)
+                Text("These sample toggles change preview state only; no files are installed or loaded.", color = Muted, fontSize = 10.sp, lineHeight = 15.sp)
             }
         }
     }

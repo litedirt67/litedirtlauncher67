@@ -217,8 +217,18 @@ internal fun SettingsScreen(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 17.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        ScreenHeading("Preferences", "Tune the launcher to your device.")
-        Text("RENDERER", color = Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.4.sp)
+        ScreenHeading("Settings & Java Runtime", "Runtime options are visual previews and are not connected to the game engine.")
+        Text("JAVA RUNTIME", color = Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.4.sp)
+        GlassPanel(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(22.dp)) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 15.dp, vertical = 5.dp)) {
+                RuntimePreviewRow("Java Runtime", "Java 21 · runtime pending")
+                RuntimePreviewRow("RAM Allocation", "Profile default · not configured")
+                RuntimePreviewRow("Game Resolution", "85% · mobile optimized preview")
+                RuntimePreviewRow("Game Directory", "/storage/emulated/0/LiteDirtLauncher/.minecraft · sample")
+                RuntimePreviewRow("On-Screen Controls", "Custom layout · editor not connected")
+            }
+        }
+        Text("RENDERER SELECTION", color = Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.4.sp)
         GlassPanel(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(22.dp)) {
             Column(Modifier.fillMaxWidth().padding(15.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 RendererOption("Mojo · LTW", "Mojolauncher renderer · shaders and compatibility", renderer == "Mojo · LTW", Aqua) { onRendererChange("Mojo · LTW") }
@@ -243,6 +253,21 @@ internal fun SettingsScreen(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun RuntimePreviewRow(title: String, value: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(title, color = TextPrimary, fontWeight = FontWeight.Medium, fontSize = 13.sp)
+            Spacer(Modifier.height(3.dp))
+            Text(value, color = Muted, fontSize = 10.sp, lineHeight = 14.sp)
+        }
+        WindGlyphIcon(WindGlyph.Chevron, Modifier.size(18.dp), Muted)
     }
 }
 

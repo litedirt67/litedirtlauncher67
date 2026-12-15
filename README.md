@@ -8,9 +8,9 @@ Run the **Android builds** workflow manually to build ARM64, ARMv7, x86, x86_64,
 
 This is a debug-signed build for direct installation/testing, not a Play Store release. Its application ID retains Zalith's upstream ID with a `.debug` suffix. The app includes Zalith's launcher/runtime features; the separate litedirt UI workflow is still a visual prototype and is not the engine-backed release.
 
-The Compose dashboard uses an original dark-glass, wide-screen style based on the provided mockup, with custom-drawn voxel scenery, launcher mark, and navigation glyphs; it does not bundle third-party icon packs or UI kits. Mojo LTW and Turnip/Vulkan choices are visual previews, not live renderer settings.
+The Compose dashboard uses an original dark-glass, wide-screen style based on the supplied interface reference, with custom-drawn voxel scenery, launcher mark, and navigation glyphs; it does not bundle third-party icon packs or UI kits. Its landscape tabs are **Home**, **Versions**, **Mods & Shaders**, **Accounts**, and **Settings**. Mojo LTW and Turnip/Vulkan choices are visual previews, not live renderer settings.
 
-The landscape-only dashboard preview is built and released separately from the Zalith runtime. Its navigation tabs are **Main**, **Mod/management**, **.jar**, and **Settings**. The `LiteDirtLauncher UI release` workflow creates tagged preview releases with a direct debug APK. The dashboard's sample profiles, game launch, account, renderer, and device-status controls are preview-only; the .jar and mod-management screens show sample entries and do not download or install files.
+The landscape-only dashboard preview is built and released separately from the Zalith runtime. The `LiteDirtLauncher UI release` workflow creates tagged preview releases with a direct debug APK. Version instances and mod/shader entries are sample data; local toggles only affect the preview. Game launch, account authentication, downloads/installs, renderer changes, and Java/RAM configuration are not connected to the runtime.
 
 ## Source and licenses
 

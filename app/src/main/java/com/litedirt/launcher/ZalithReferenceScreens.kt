@@ -44,7 +44,7 @@ fun ZalithVersionScreen(
         Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 13.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        ScreenHeading("JAR versions", "Choose a sample Minecraft version JAR for your profile.")
+        ScreenHeading("Versions & instances", "Choose a sample game installation for your profile.")
         GlassPanel(Modifier.fillMaxWidth(), RoundedCornerShape(17.dp)) {
             Row(Modifier.fillMaxWidth().padding(5.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 tabs.forEach { tab ->
@@ -87,7 +87,7 @@ fun ZalithVersionScreen(
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("$selectedTab PROFILES", color = Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp, modifier = Modifier.weight(1f))
+            Text("$selectedTab INSTANCES", color = Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp, modifier = Modifier.weight(1f))
             GlassChip(label = { Text("SAMPLE LIST", fontSize = 9.sp, fontWeight = FontWeight.Bold) }, color = Violet, horizontalPadding = 8.dp)
         }
         LazyColumn(verticalArrangement = Arrangement.spacedBy(9.dp), modifier = Modifier.weight(1f)) {
@@ -104,8 +104,18 @@ fun ZalithVersionScreen(
                         WindGlyphIcon(WindGlyph.Cube, Modifier.size(24.dp), if (isSelected) Aqua else Muted)
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
-                            Text("Minecraft $version", color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                            Text(if (isSelected) "Selected profile · preview" else "Tap to select · preview data", color = Muted, fontSize = 10.sp)
+                            Text(
+                                when (version) {
+                                    "1.21.4" -> "$version · NeoForge"
+                                    "1.20.1" -> "$version · Fabric"
+                                    "1.16.5" -> "$version · OptiFine"
+                                    else -> "$version · Vanilla Release"
+                                },
+                                color = TextPrimary,
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 14.sp,
+                            )
+                            Text(if (isSelected) "Active · sample instance" else "Tap to select · preview data", color = Muted, fontSize = 10.sp)
                         }
                         if (isSelected) WindGlyphIcon(WindGlyph.Check, Modifier.size(19.dp), Aqua, "Selected")
                         else WindGlyphIcon(WindGlyph.Chevron, Modifier.size(19.dp), Muted)

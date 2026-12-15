@@ -53,15 +53,16 @@ class MainActivity : ComponentActivity() {
 }
 
 private enum class Destination(val label: String, val glyph: WindGlyph) {
-    Main("Main", WindGlyph.Home),
-    ModManagement("Mod/management", WindGlyph.Mods),
-    Jar(".jar", WindGlyph.Versions),
+    Home("Home", WindGlyph.Home),
+    Versions("Versions", WindGlyph.Versions),
+    Mods("Mods & Shaders", WindGlyph.Mods),
+    Accounts("Accounts", WindGlyph.Account),
     Settings("Settings", WindGlyph.Settings),
 }
 
 @Composable
 private fun LauncherApp() {
-    var destination by rememberSaveable { mutableStateOf(Destination.Main) }
+    var destination by rememberSaveable { mutableStateOf(Destination.Home) }
     var selectedVersion by rememberSaveable { mutableStateOf(Versions.first()) }
     var playerName by rememberSaveable { mutableStateOf("litedirt") }
     var showProfile by remember { mutableStateOf(false) }
@@ -113,21 +114,22 @@ private fun LauncherApp() {
                     ) { padding ->
                         Box(Modifier.fillMaxSize().padding(padding)) {
                             when (destination) {
-                                Destination.Main -> DashboardScreen(
+                                Destination.Home -> DashboardScreen(
                                     playerName = playerName,
                                     selectedVersion = selectedVersion,
                                     wide = wideLayout,
                                     onVersionChange = { selectedVersion = it },
                                     onPlay = { showLaunchInfo = true },
-                                    onAccounts = { showProfile = true },
-                                    onMods = { destination = Destination.ModManagement },
+                                    onAccounts = { destination = Destination.Accounts },
+                                    onMods = { destination = Destination.Mods },
                                     onTouchControls = { showTouchInfo = true },
                                 )
-                                Destination.Jar -> ZalithVersionScreen(
+                                Destination.Versions -> ZalithVersionScreen(
                                     selectedVersion = selectedVersion,
                                     onInstallClick = { selectedVersion = it },
                                 )
-                                Destination.ModManagement -> ZalithDownloadScreen()
+                                Destination.Mods -> ZalithDownloadScreen()
+                                Destination.Accounts -> AccountsScreen(playerName) { showProfile = true }
                                 Destination.Settings -> SettingsScreen(
                                     renderer = renderer,
                                     onRendererChange = { renderer = it },
@@ -322,7 +324,7 @@ private fun CompactNavigation(selected: Destination, onSelect: (Destination) -> 
         border = androidx.compose.foundation.BorderStroke(1.dp, Color(0x558D9EAD)),
     ) {
         Row(Modifier.fillMaxWidth().padding(4.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
-            listOf(Destination.Main, Destination.ModManagement, Destination.Jar, Destination.Settings).forEach { item ->
+            Destination.entries.forEach { item ->
                 val active = selected == item
                 Surface(
                     onClick = { onSelect(item) },
