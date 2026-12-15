@@ -8,6 +8,8 @@ Run the **Android builds** workflow manually to build ARM64, ARMv7, x86, x86_64,
 
 This is a debug-signed build for direct installation/testing, not a Play Store release. Its application ID retains Zalith's upstream ID with a `.debug` suffix. The app includes Zalith's launcher/runtime features; the separate litedirt UI workflow is still a visual prototype and is not the engine-backed release.
 
+The Compose prototype uses an original **WindUI Fluid Glass** theme and custom-drawn launcher mark and glyphs; it does not bundle third-party icon packs or UI kits. Its renderer preview includes Mojo LTW and Turnip/Vulkan options, but these controls are not yet wired to the released launcher's runtime.
+
 ## Source and licenses
 
 The ARM64 build uses Zalith Launcher source commit [`6550846`](https://github.com/ZalithLauncher/ZalithLauncher/tree/6550846bb8e9496d8c83ed8b3b8d924a1e7b3e1d), licensed under GPL-3.0. The CI workflow applies the two app-name changes and builds the APK. The complete upstream source and license are available at that commit; this repository contains the corresponding build workflow.

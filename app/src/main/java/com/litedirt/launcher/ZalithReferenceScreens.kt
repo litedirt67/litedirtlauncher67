@@ -1,165 +1,146 @@
 package com.litedirt.launcher
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.KeyboardArrowRight
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val ZalithBlue = Color(0xFF0CA2C9)
-private val ZalithPage = Color(0xFFEAF4F7)
-private val ZalithCard = Color(0xFFFFFFFF)
-private val ZalithText = Color(0xFF20272A)
-private val ZalithMuted = Color(0xFF6F7A7E)
-private val ZalithDivider = Color(0xFFDDE7EA)
-
 @Composable
-fun ZalithTopBar(title: String) {
-    Row(
-        modifier = Modifier.fillMaxWidth().height(64.dp).background(ZalithBlue).padding(horizontal = 18.dp),
-        verticalAlignment = Alignment.CenterVertically,
+fun ZalithVersionScreen(
+    selectedVersion: String,
+    onInstallClick: (String) -> Unit,
+) {
+    var selectedTab by rememberSaveable { mutableStateOf("RELEASE") }
+    var search by rememberSaveable { mutableStateOf("") }
+    val versions = listOf("1.21.4", "1.21.1", "1.20.4", "1.20.1", "1.19.4", "1.18.2", "1.16.5", "26.4")
+    val tabs = listOf("RELEASE", "SNAPSHOT", "MODDED")
+
+    Column(
+        Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 13.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Text(title, color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-        Icon(Icons.Filled.Download, contentDescription = "Downloads", tint = Color.White)
-        Spacer(Modifier.width(18.dp))
-        Icon(Icons.Filled.Home, contentDescription = "Home", tint = Color.White)
-    }
-}
-
-@Composable
-fun ZalithVersionScreen(onInstallClick: (String) -> Unit) {
-    var selectedTab by remember { mutableStateOf("RELEASE") }
-    var search by remember { mutableStateOf("") }
-    val versions = listOf("26.4", "26.3", "26.2", "26.1.2", "26.1.1", "26.1", "1.21.11", "1.21.10")
-
-    Row(modifier = Modifier.fillMaxSize().background(ZalithPage).padding(20.dp), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-        Column(modifier = Modifier.weight(2.2f)) {
-            Card(colors = CardDefaults.cardColors(containerColor = ZalithCard), shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxSize()) {
-                Column(modifier = Modifier.padding(12.dp)) {
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround) {
-                        listOf("RELEASE", "SNAPSHOT", "BETA", "ALPHA").forEach { tab ->
-                            Column(modifier = Modifier.weight(1f).clickable { selectedTab = tab }, horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text(tab, color = ZalithText, fontSize = 14.sp, modifier = Modifier.padding(vertical = 12.dp))
-                                Box(modifier = Modifier.fillMaxWidth().height(3.dp).background(if (selectedTab == tab) ZalithBlue else Color.Transparent))
-                            }
-                        }
-                    }
-                    LazyColumn(modifier = Modifier.fillMaxSize()) {
-                        items(versions.filter { it.contains(search, ignoreCase = true) }) { version ->
-                            VersionRow(version) { onInstallClick(version) }
+        ScreenHeading("Game versions", "Build a profile around the version you want to play.")
+        GlassPanel(Modifier.fillMaxWidth(), RoundedCornerShape(17.dp)) {
+            Row(Modifier.fillMaxWidth().padding(5.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                tabs.forEach { tab ->
+                    Surface(
+                        onClick = { selectedTab = tab },
+                        shape = RoundedCornerShape(13.dp),
+                        color = if (selectedTab == tab) Aqua.copy(alpha = 0.13f) else androidx.compose.ui.graphics.Color.Transparent,
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                            Text(
+                                text = tab,
+                                color = if (selectedTab == tab) Aqua else Muted,
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.Bold,
+                                letterSpacing = 0.5.sp,
+                                modifier = Modifier.padding(vertical = 11.dp),
+                            )
                         }
                     }
                 }
             }
         }
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Card(colors = CardDefaults.cardColors(containerColor = ZalithCard), shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().weight(1f)) {
+        GlassPanel(Modifier.fillMaxWidth(), RoundedCornerShape(16.dp)) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
+                WindGlyphIcon(WindGlyph.Search, Modifier.size(19.dp), Muted)
+                Spacer(Modifier.width(10.dp))
                 BasicTextField(
                     value = search,
                     onValueChange = { search = it },
-                    modifier = Modifier.fillMaxWidth().padding(16.dp),
-                    textStyle = TextStyle(color = ZalithText),
-                    cursorBrush = SolidColor(ZalithBlue),
+                    singleLine = true,
+                    textStyle = TextStyle(color = TextPrimary, fontSize = 14.sp),
+                    cursorBrush = SolidColor(Aqua),
+                    modifier = Modifier.fillMaxWidth(),
                     decorationBox = { inner ->
-                        if (search.isEmpty()) Text("Search", color = ZalithMuted)
+                        if (search.isEmpty()) Text("Search versions", color = Muted, fontSize = 14.sp)
                         inner()
                     },
                 )
             }
-            Button(
-                onClick = { },
-                modifier = Modifier.fillMaxWidth().height(54.dp),
-                shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = ZalithCard, contentColor = ZalithText),
-            ) { Text("Return") }
         }
-    }
-}
-
-@Composable
-private fun VersionRow(version: String, onInstall: () -> Unit) {
-    Row(
-        modifier = Modifier.fillMaxWidth().height(70.dp).clickable(onClick = onInstall).border(0.dp, Color.Transparent),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(modifier = Modifier.size(36.dp).background(Color(0xFF4B5B30), RoundedCornerShape(7.dp)), contentAlignment = Alignment.Center) {
-            Text("M", color = Color.White, fontWeight = FontWeight.Bold)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("$selectedTab PROFILES", color = Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp, modifier = Modifier.weight(1f))
+            GlassChip(label = { Text("SAMPLE LIST", fontSize = 9.sp, fontWeight = FontWeight.Bold) }, color = Violet, horizontalPadding = 8.dp)
         }
-        Spacer(Modifier.width(12.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(version, color = ZalithText, fontSize = 16.sp)
-            Text("2026-${if (version.startsWith("26")) "12" else "04"}-08", color = ZalithMuted, fontSize = 11.sp)
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(9.dp), modifier = Modifier.weight(1f)) {
+            items(versions.filter { it.contains(search, ignoreCase = true) }) { version ->
+                val isSelected = version == selectedVersion
+                Surface(
+                    onClick = { onInstallClick(version) },
+                    shape = RoundedCornerShape(17.dp),
+                    color = if (isSelected) Aqua.copy(alpha = 0.1f) else Panel,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, if (isSelected) Aqua.copy(alpha = 0.3f) else GlassLine),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(Modifier.padding(horizontal = 14.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
+                        WindGlyphIcon(WindGlyph.Cube, Modifier.size(24.dp), if (isSelected) Aqua else Muted)
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text("Minecraft $version", color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                            Text(if (isSelected) "Selected profile · preview" else "Tap to select · preview data", color = Muted, fontSize = 10.sp)
+                        }
+                        if (isSelected) WindGlyphIcon(WindGlyph.Check, Modifier.size(19.dp), Aqua, "Selected")
+                        else WindGlyphIcon(WindGlyph.Chevron, Modifier.size(19.dp), Muted)
+                    }
+                }
+            }
         }
     }
 }
 
 @Composable
 fun ZalithModInstallScreen(onBack: () -> Unit) {
-    var name by remember { mutableStateOf("") }
-    val loaders = listOf("OptiFine", "Forge", "NeoForge", "Fabric", "Fabric API", "Quilt", "QSL")
-
-    Column(modifier = Modifier.fillMaxSize().background(ZalithPage).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Card(colors = CardDefaults.cardColors(containerColor = ZalithCard), shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
-            Row(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("‹", color = ZalithText, fontSize = 28.sp, modifier = Modifier.clickable(onClick = onBack).padding(end = 14.dp))
-                BasicTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    modifier = Modifier.weight(1f),
-                    textStyle = TextStyle(color = ZalithText),
-                    cursorBrush = SolidColor(ZalithBlue),
-                    decorationBox = { inner ->
-                        if (name.isEmpty()) Text("Name", color = ZalithMuted)
-                        inner()
-                    },
-                )
-                Text("Required", color = ZalithBlue, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 8.dp))
-                Icon(Icons.Filled.Download, contentDescription = "Download")
+    val loaders = listOf("Fabric", "Forge", "NeoForge", "Quilt", "OptiFine")
+    Column(
+        Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 15.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Surface(onClick = onBack, color = androidx.compose.ui.graphics.Color.Transparent) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                WindGlyphIcon(WindGlyph.Back, Modifier.size(24.dp), Aqua, "Back")
+                Spacer(Modifier.width(7.dp))
+                Text("Back to versions", color = Aqua, fontSize = 13.sp)
             }
         }
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            var index = 0
-            while (index < loaders.size) {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-                    LoaderRow(loaders[index], Modifier.weight(1f))
-                    if (index + 1 < loaders.size) LoaderRow(loaders[index + 1], Modifier.weight(1f))
-                    else Spacer(Modifier.weight(1f))
+        ScreenHeading("Mod loaders", "Choose a loader for the selected game profile.")
+        Text("PREVIEW · INSTALL IS NOT CONNECTED", color = Violet, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+        loaders.forEach { loader ->
+            GlassPanel(Modifier.fillMaxWidth(), RoundedCornerShape(17.dp)) {
+                Row(Modifier.fillMaxWidth().padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
+                    WindGlyphIcon(WindGlyph.Mods, Modifier.size(24.dp), Mint)
+                    Spacer(Modifier.width(12.dp))
+                    Text(loader, color = TextPrimary, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                    WindGlyphIcon(WindGlyph.Chevron, Modifier.size(19.dp), Muted)
                 }
-                index += 2
             }
-        }
-    }
-}
-
-@Composable
-private fun LoaderRow(name: String, modifier: Modifier) {
-    Card(colors = CardDefaults.cardColors(containerColor = ZalithCard), shape = RoundedCornerShape(12.dp), modifier = modifier.clickable { }) {
-        Row(modifier = Modifier.fillMaxWidth().height(74.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(modifier = Modifier.size(38.dp).background(Color(0xFF8C755A), RoundedCornerShape(8.dp)), contentAlignment = Alignment.Center) {
-                Text(name.first().toString(), color = Color.White, fontWeight = FontWeight.Bold)
-            }
-            Spacer(Modifier.width(12.dp))
-            Text(name, color = ZalithText, modifier = Modifier.weight(1f))
-            Text("Do not install", color = ZalithMuted, fontSize = 13.sp)
-            Spacer(Modifier.width(8.dp))
-            Icon(Icons.Filled.KeyboardArrowRight, contentDescription = null)
         }
     }
 }
