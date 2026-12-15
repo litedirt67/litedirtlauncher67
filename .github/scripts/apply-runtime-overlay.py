@@ -1,0 +1,327 @@
+#!/usr/bin/env python3
+
+import shutil
+import sys
+from pathlib import Path
+
+
+def replace_once(text: str, old: str, new: str, description: str) -> str:
+    count = text.count(old)
+    if count != 1:
+        raise SystemExit(f"Expected exactly one {description}, found {count}")
+    return text.replace(old, new, 1)
+
+
+def write_replacements(path: Path, replacements: list[tuple[str, str, str]]) -> None:
+    text = path.read_text()
+    for old, new, description in replacements:
+        text = replace_once(text, old, new, description)
+    path.write_text(text)
+
+
+def main() -> None:
+    if len(sys.argv) != 2:
+        raise SystemExit("Usage: apply-runtime-overlay.py <zalith-source-directory>")
+
+    source = Path(sys.argv[1]).resolve()
+    module = source / "ZalithLauncher"
+    layout = module / "src/main/res/layout/activity_launcher.xml"
+    rail = """    <LinearLayout
+        android:id="@+id/navigation_rail"
+        android:layout_width="160dp"
+        android:layout_height="match_parent"
+        android:background="#EE202B38"
+        android:elevation="6dp"
+        android:orientation="vertical"
+        android:paddingHorizontal="10dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="12dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="8dp"
+            android:paddingBottom="18dp"
+            android:text="LiteDirtLauncher"
+            android:textColor="#FFFFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/nav_home"
+            style="@style/LiteDirtNavigationItem"
+            android:drawableStart="@drawable/ic_menu_home"
+            android:text="@string/litedirt_nav_home" />
+
+        <TextView
+            android:id="@+id/nav_versions"
+            style="@style/LiteDirtNavigationItem"
+            android:drawableStart="@drawable/ic_java"
+            android:text="@string/litedirt_nav_versions" />
+
+        <TextView
+            android:id="@+id/nav_mods"
+            style="@style/LiteDirtNavigationItem"
+            android:drawableStart="@drawable/ic_profile_mods"
+            android:text="@string/litedirt_nav_mods" />
+
+        <TextView
+            android:id="@+id/nav_accounts"
+            style="@style/LiteDirtNavigationItem"
+            android:drawableStart="@drawable/ic_about"
+            android:text="@string/litedirt_nav_accounts" />
+
+        <TextView
+            android:id="@+id/nav_settings"
+            style="@style/LiteDirtNavigationItem"
+            android:drawableStart="@drawable/ic_menu_settings"
+            android:text="@string/litedirt_nav_settings" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="8dp"
+            android:text="Minecraft Java Edition"
+            android:textColor="#FFACBAC8"
+            android:textSize="10sp" />
+    </LinearLayout>
+
+"""
+    write_replacements(
+        layout,
+        [
+            (
+                '    <androidx.constraintlayout.widget.ConstraintLayout\n'
+                '        android:id="@+id/top_layout"\n'
+                '        android:layout_width="match_parent"',
+                rail
+                + '    <androidx.constraintlayout.widget.ConstraintLayout\n'
+                '        android:id="@+id/top_layout"\n'
+                '        android:layout_width="0dp"',
+                "launcher top bar",
+            ),
+            (
+                '        app:layout_constraintTop_toTopOf="parent">\n\n'
+                '        <com.movtery.zalithlauncher.ui.view.AnimTextView',
+                '        app:layout_constraintStart_toEndOf="@id/navigation_rail"\n'
+                '        app:layout_constraintEnd_toEndOf="parent"\n'
+                '        app:layout_constraintTop_toTopOf="parent">\n\n'
+                '        <com.movtery.zalithlauncher.ui.view.AnimTextView',
+                "launcher top bar constraints",
+            ),
+            (
+                '        android:id="@+id/container_fragment"\n'
+                '        android:layout_width="match_parent"',
+                '        android:id="@+id/container_fragment"\n'
+                '        android:layout_width="0dp"',
+                "main fragment container width",
+            ),
+            (
+                '        app:layout_constraintEnd_toEndOf="parent"\n'
+                '        app:layout_constraintTop_toBottomOf="@id/top_layout" />',
+                '        app:layout_constraintStart_toEndOf="@id/navigation_rail"\n'
+                '        app:layout_constraintEnd_toEndOf="parent"\n'
+                '        app:layout_constraintTop_toBottomOf="@id/top_layout" />',
+                "main fragment container constraints",
+            ),
+            (
+                '        android:id="@+id/shadowView"\n'
+                '        android:layout_width="match_parent"',
+                '        android:id="@+id/shadowView"\n'
+                '        android:layout_width="0dp"',
+                "top shadow width",
+            ),
+            (
+                '        android:background="@drawable/shadow_gradient_down"\n'
+                '        app:layout_constraintTop_toBottomOf="@id/top_layout" />',
+                '        android:background="@drawable/shadow_gradient_down"\n'
+                '        app:layout_constraintStart_toEndOf="@id/navigation_rail"\n'
+                '        app:layout_constraintEnd_toEndOf="parent"\n'
+                '        app:layout_constraintTop_toBottomOf="@id/top_layout" />',
+                "top shadow constraints",
+            ),
+            (
+                '        android:id="@+id/progress_layout"\n'
+                '        android:layout_width="match_parent"',
+                '        android:id="@+id/progress_layout"\n'
+                '        android:layout_width="0dp"',
+                "progress bar width",
+            ),
+            (
+                '        app:layout_constraintEnd_toEndOf="parent" />',
+                '        app:layout_constraintStart_toEndOf="@id/navigation_rail"\n'
+                '        app:layout_constraintEnd_toEndOf="parent" />',
+                "progress bar constraints",
+            ),
+            (
+                '        app:layout_constraintEnd_toEndOf="parent"\n'
+                '        app:layout_constraintStart_toStartOf="parent" />\n\n'
+                '    <com.kdt.mcgui.ProgressLayout',
+                '        app:layout_constraintEnd_toEndOf="parent"\n'
+                '        app:layout_constraintStart_toEndOf="@id/navigation_rail" />\n\n'
+                '    <com.kdt.mcgui.ProgressLayout',
+                "progress shadow constraints",
+            ),
+        ],
+    )
+
+    strings = module / "src/main/res/values/litedirt_navigation.xml"
+    strings.write_text(
+        """<resources>
+    <string name="litedirt_nav_home">Home</string>
+    <string name="litedirt_nav_versions">Versions</string>
+    <string name="litedirt_nav_mods">Mods &amp; Shaders</string>
+    <string name="litedirt_nav_accounts">Accounts</string>
+    <string name="litedirt_nav_settings">Settings</string>
+</resources>
+"""
+    )
+    styles = module / "src/main/res/values/litedirt_navigation_styles.xml"
+    styles.write_text(
+        """<resources>
+    <style name="LiteDirtNavigationItem">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginVertical">3dp</item>
+        <item name="android:background">@drawable/litedirt_navigation_item</item>
+        <item name="android:clickable">true</item>
+        <item name="android:drawablePadding">10dp</item>
+        <item name="android:drawableTint">#FFE8F1F8</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:paddingHorizontal">10dp</item>
+        <item name="android:paddingVertical">10dp</item>
+        <item name="android:textColor">#FFE8F1F8</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+</resources>
+"""
+    )
+    drawable = module / "src/main/res/drawable/litedirt_navigation_item.xml"
+    drawable.write_text(
+        """<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="12dp" />
+            <solid android:color="#664A6880" />
+            <stroke android:width="1dp" android:color="#778FC7E4" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="12dp" />
+            <solid android:color="#00202B38" />
+        </shape>
+    </item>
+</selector>
+"""
+    )
+
+    original_icon = Path(__file__).resolve().parents[2] / "app/src/main/res"
+    for relative in (
+        "drawable/litedirt_launcher_mark.xml",
+        "mipmap-anydpi-v26/ic_launcher.xml",
+        "mipmap-anydpi-v26/ic_launcher_round.xml",
+        "values/colors.xml",
+    ):
+        destination = module / "src/main/res" / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        if relative == "values/colors.xml":
+            color = (original_icon / relative).read_text()
+            write_replacements(
+                destination,
+                [
+                    (
+                        "</resources>",
+                        '    <color name="launcher_icon_background">#10151E</color>\n</resources>',
+                        "launcher icon background color insertion",
+                    ),
+                ],
+            ) if destination.exists() else destination.write_text(color)
+            if destination.exists() and "launcher_icon_background" not in destination.read_text():
+                destination.write_text(destination.read_text().replace("</resources>", '    <color name="launcher_icon_background">#10151E</color>\\n</resources>'))
+        else:
+            shutil.copyfile(original_icon / relative, destination)
+
+    gradle_properties = module / "gradle.properties"
+    write_replacements(
+        gradle_properties,
+        [
+            ("launcher_name=ZalithLauncher", "launcher_name=LiteDirtLauncher", "launcher display name"),
+            ("launcher_app_name=Zalith Launcher", "launcher_app_name=LiteDirtLauncher", "launcher app name"),
+            ("launcher_version_code=141400", "launcher_version_code=141401", "launcher upgrade version code"),
+            ("launcher_version_name=1.4.1.4", "launcher_version_name=1.0.0", "launcher release version"),
+        ],
+    )
+
+    activity = module / "src/main/java/net/kdt/pojavlaunch/LauncherActivity.java"
+    write_replacements(
+        activity,
+        [
+            (
+                "import com.movtery.zalithlauncher.ui.fragment.DownloadFragment;",
+                "import com.movtery.zalithlauncher.ui.fragment.DownloadFragment;\n"
+                "import com.movtery.zalithlauncher.ui.fragment.ModsFragment;\n"
+                "import com.movtery.zalithlauncher.ui.fragment.VersionsListFragment;",
+                "runtime destination imports",
+            ),
+            (
+                "                mSettingsButtonWrapper.setButtonType(ButtonType.SETTINGS);",
+                "                mSettingsButtonWrapper.setButtonType(ButtonType.SETTINGS);\n"
+                "                updateNavigationSelection(f);",
+                "home navigation selection lifecycle hook",
+            ),
+            (
+                "                mSettingsButtonWrapper.setButtonType(ButtonType.HOME);",
+                "                mSettingsButtonWrapper.setButtonType(ButtonType.HOME);\n"
+                "                updateNavigationSelection(f);",
+                "navigation selection lifecycle hook",
+            ),
+            (
+                "        mSettingsButtonWrapper = new SettingsButtonWrapper(binding.settingButton);",
+                "        mSettingsButtonWrapper = new SettingsButtonWrapper(binding.settingButton);\n"
+                "        binding.navHome.setOnClickListener(v -> navigateTo(MainMenuFragment.class, MainMenuFragment.TAG));\n"
+                "        binding.navVersions.setOnClickListener(v -> navigateTo(VersionsListFragment.class, VersionsListFragment.TAG));\n"
+                "        binding.navMods.setOnClickListener(v -> navigateTo(ModsFragment.class, ModsFragment.TAG));\n"
+                "        binding.navAccounts.setOnClickListener(v -> navigateTo(AccountFragment.class, AccountFragment.TAG));\n"
+                "        binding.navSettings.setOnClickListener(v -> navigateTo(SettingsFragment.class, SettingsFragment.TAG));\n"
+                "        updateNavigationSelection(getCurrentFragment());",
+                "persistent launcher navigation listeners",
+            ),
+            (
+                "    private void processViews() {",
+                "    private void navigateTo(Class<? extends Fragment> fragmentClass, String fragmentTag) {\n"
+                "        Fragment current = getCurrentFragment();\n"
+                "        if (current == null || fragmentClass.isInstance(current)) return;\n"
+                "        if (fragmentClass == MainMenuFragment.class) {\n"
+                "            Tools.backToMainMenu(this);\n"
+                "        } else {\n"
+                "            ZHTools.swapFragmentWithAnim(current, fragmentClass, fragmentTag, null);\n"
+                "        }\n"
+                "    }\n"
+                "\n"
+                "    private void updateNavigationSelection(Fragment fragment) {\n"
+                "        if (binding == null || fragment == null) return;\n"
+                "        binding.navHome.setSelected(fragment instanceof MainMenuFragment);\n"
+                "        binding.navVersions.setSelected(fragment instanceof VersionsListFragment);\n"
+                "        binding.navMods.setSelected(fragment instanceof ModsFragment);\n"
+                "        binding.navAccounts.setSelected(fragment instanceof AccountFragment);\n"
+                "        binding.navSettings.setSelected(fragment instanceof SettingsFragment);\n"
+                "    }\n"
+                "\n"
+                "    private void processViews() {",
+                "runtime destination navigation methods",
+            ),
+        ],
+    )
+
+
+if __name__ == "__main__":
+    main()
