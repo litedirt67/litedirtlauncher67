@@ -26,6 +26,9 @@ def main() -> None:
     source = Path(sys.argv[1]).resolve()
     module = source / "ZalithLauncher"
     layout = module / "src/main/res/layout/activity_launcher.xml"
+    if not (module / "libs/ltw-release.aar").is_file():
+        raise SystemExit("Mojo LTW AAR must be installed in ZalithLauncher/libs before applying the overlay")
+
     rail = """    <LinearLayout
         android:id="@+id/navigation_rail"
         android:layout_width="160dp"
@@ -264,14 +267,51 @@ def main() -> None:
         else:
             shutil.copyfile(original_icon / relative, destination)
 
+    manifest = module / "src/main/AndroidManifest.xml"
+    write_replacements(
+        manifest,
+        [
+            (
+                '        <meta-data\n'
+                '            android:name="android.max_aspect"',
+                '        <meta-data android:name="zalithRendererPlugin" android:value="true" />\n'
+                '        <meta-data android:name="renderer" android:value="opengles3_ltw:libltw.so:libEGL.so" />\n'
+                '        <meta-data android:name="des" android:value="OpenLTW (Mojo)" />\n'
+                '        <meta-data android:name="pojavEnv" android:value="LIBGL_ES=3:LIBGL_NOERROR=1" />\n'
+                '        <meta-data\n'
+                '            android:name="android.max_aspect"',
+                "bundled Mojo LTW renderer metadata",
+            ),
+        ],
+    )
+
     gradle_properties = module / "gradle.properties"
     write_replacements(
         gradle_properties,
         [
             ("launcher_name=ZalithLauncher", "launcher_name=LiteDirtLauncher", "launcher display name"),
             ("launcher_app_name=Zalith Launcher", "launcher_app_name=LiteDirtLauncher", "launcher app name"),
-            ("launcher_version_code=141400", "launcher_version_code=141402", "launcher upgrade version code"),
-            ("launcher_version_name=1.4.1.4", "launcher_version_name=1.0.1", "launcher release version"),
+            ("launcher_version_code=141400", "launcher_version_code=141403", "launcher upgrade version code"),
+            ("launcher_version_name=1.4.1.4", "launcher_version_name=1.0.2", "launcher release version"),
+        ],
+    )
+
+    plugin_loader = module / "src/main/java/com/movtery/zalithlauncher/plugins/PluginLoader.kt"
+    write_replacements(
+        plugin_loader,
+        [
+            (
+                "import com.movtery.zalithlauncher.utils.path.PathManager",
+                "import com.movtery.zalithlauncher.utils.JREUtils\nimport com.movtery.zalithlauncher.utils.path.PathManager",
+                "LTW GLES capability import",
+            ),
+            (
+                "            RendererPluginManager.parseApkPlugin(context, applicationInfo)",
+                "            if (applicationInfo.packageName != context.packageName || JREUtils.getDetectedVersion() >= 3) {\n"
+                "                RendererPluginManager.parseApkPlugin(context, applicationInfo)\n"
+                "            }",
+                "only expose bundled LTW on GLES 3 devices",
+            ),
         ],
     )
 
