@@ -44,7 +44,7 @@ fun ZalithVersionScreen(
         Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 13.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        ScreenHeading("Game versions", "Build a profile around the version you want to play.")
+        ScreenHeading("JAR versions", "Choose a sample Minecraft version JAR for your profile.")
         GlassPanel(Modifier.fillMaxWidth(), RoundedCornerShape(17.dp)) {
             Row(Modifier.fillMaxWidth().padding(5.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 tabs.forEach { tab ->

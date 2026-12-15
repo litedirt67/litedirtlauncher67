@@ -56,7 +56,7 @@ fun ZalithDownloadScreen() {
         Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 13.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        ScreenHeading("Game library", "Mods, packs, worlds, and shader profiles.")
+        ScreenHeading("Mod management", "Browse mods, modpacks, resource packs, worlds, and shaders.")
         Row(
             Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp),

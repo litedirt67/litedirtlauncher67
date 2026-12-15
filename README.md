@@ -10,7 +10,7 @@ This is a debug-signed build for direct installation/testing, not a Play Store r
 
 The Compose dashboard uses an original dark-glass, wide-screen style based on the provided mockup, with custom-drawn voxel scenery, launcher mark, and navigation glyphs; it does not bundle third-party icon packs or UI kits. Mojo LTW and Turnip/Vulkan choices are visual previews, not live renderer settings.
 
-The wide-screen dashboard preview is built and released separately from the Zalith runtime. The `LiteDirtLauncher UI release` workflow creates tagged preview releases with a direct debug APK. The dashboard's sample profiles, game launch, account, renderer, and device-status controls are clearly marked preview-only.
+The landscape-only dashboard preview is built and released separately from the Zalith runtime. Its navigation tabs are **Main**, **Mod/management**, **.jar**, and **Settings**. The `LiteDirtLauncher UI release` workflow creates tagged preview releases with a direct debug APK. The dashboard's sample profiles, game launch, account, renderer, and device-status controls are preview-only; the .jar and mod-management screens show sample entries and do not download or install files.
 
 ## Source and licenses
 

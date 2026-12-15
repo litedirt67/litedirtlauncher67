@@ -53,17 +53,15 @@ class MainActivity : ComponentActivity() {
 }
 
 private enum class Destination(val label: String, val glyph: WindGlyph) {
-    Home("Home", WindGlyph.Home),
-    Versions("Versions", WindGlyph.Versions),
-    Mods("Mods & Shaders", WindGlyph.Mods),
-    Accounts("Accounts", WindGlyph.Account),
-    Renderer("Renderer & Java", WindGlyph.Java),
+    Main("Main", WindGlyph.Home),
+    ModManagement("Mod/management", WindGlyph.Mods),
+    Jar(".jar", WindGlyph.Versions),
     Settings("Settings", WindGlyph.Settings),
 }
 
 @Composable
 private fun LauncherApp() {
-    var destination by rememberSaveable { mutableStateOf(Destination.Home) }
+    var destination by rememberSaveable { mutableStateOf(Destination.Main) }
     var selectedVersion by rememberSaveable { mutableStateOf(Versions.first()) }
     var playerName by rememberSaveable { mutableStateOf("litedirt") }
     var showProfile by remember { mutableStateOf(false) }
@@ -104,7 +102,7 @@ private fun LauncherApp() {
                             ModelTopBar(
                                 wide = wideLayout,
                                 renderer = renderer,
-                                onRendererClick = { destination = Destination.Renderer },
+                                onRendererClick = { destination = Destination.Settings },
                             )
                         },
                         bottomBar = {
@@ -115,30 +113,21 @@ private fun LauncherApp() {
                     ) { padding ->
                         Box(Modifier.fillMaxSize().padding(padding)) {
                             when (destination) {
-                                Destination.Home -> DashboardScreen(
+                                Destination.Main -> DashboardScreen(
                                     playerName = playerName,
                                     selectedVersion = selectedVersion,
                                     wide = wideLayout,
                                     onVersionChange = { selectedVersion = it },
                                     onPlay = { showLaunchInfo = true },
-                                    onAccounts = { destination = Destination.Accounts },
-                                    onMods = { destination = Destination.Mods },
+                                    onAccounts = { showProfile = true },
+                                    onMods = { destination = Destination.ModManagement },
                                     onTouchControls = { showTouchInfo = true },
                                 )
-                                Destination.Versions -> ZalithVersionScreen(
+                                Destination.Jar -> ZalithVersionScreen(
                                     selectedVersion = selectedVersion,
                                     onInstallClick = { selectedVersion = it },
                                 )
-                                Destination.Mods -> ZalithDownloadScreen()
-                                Destination.Accounts -> AccountsScreen(playerName) { showProfile = true }
-                                Destination.Renderer -> SettingsScreen(
-                                    renderer = renderer,
-                                    onRendererChange = { renderer = it },
-                                    keepSignedIn = keepSignedIn,
-                                    onKeepSignedInChange = { keepSignedIn = it },
-                                    notifications = notifications,
-                                    onNotificationsChange = { notifications = it },
-                                )
+                                Destination.ModManagement -> ZalithDownloadScreen()
                                 Destination.Settings -> SettingsScreen(
                                     renderer = renderer,
                                     onRendererChange = { renderer = it },
@@ -333,7 +322,7 @@ private fun CompactNavigation(selected: Destination, onSelect: (Destination) -> 
         border = androidx.compose.foundation.BorderStroke(1.dp, Color(0x558D9EAD)),
     ) {
         Row(Modifier.fillMaxWidth().padding(4.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
-            listOf(Destination.Home, Destination.Versions, Destination.Mods, Destination.Accounts, Destination.Settings).forEach { item ->
+            listOf(Destination.Main, Destination.ModManagement, Destination.Jar, Destination.Settings).forEach { item ->
                 val active = selected == item
                 Surface(
                     onClick = { onSelect(item) },

@@ -25,15 +25,15 @@ jobs:
           gradle assembleDebug
           test -s app/build/outputs/apk/debug/app-debug.apk
           mkdir -p release
-          cp app/build/outputs/apk/debug/app-debug.apk release/LiteDirtLauncher-v1.0.2-landscape-preview.apk
-          unzip -tq release/LiteDirtLauncher-v1.0.2-landscape-preview.apk
-          unzip -Z1 release/LiteDirtLauncher-v1.0.2-landscape-preview.apk | grep -qx AndroidManifest.xml
-          unzip -Z1 release/LiteDirtLauncher-v1.0.2-landscape-preview.apk | grep -qx classes.dex
-          stat -c 'Built APK: %n (%s bytes)' release/LiteDirtLauncher-v1.0.2-landscape-preview.apk
+          cp app/build/outputs/apk/debug/app-debug.apk release/LiteDirtLauncher-v1.0.3-landscape-preview.apk
+          unzip -tq release/LiteDirtLauncher-v1.0.3-landscape-preview.apk
+          unzip -Z1 release/LiteDirtLauncher-v1.0.3-landscape-preview.apk | grep -qx AndroidManifest.xml
+          unzip -Z1 release/LiteDirtLauncher-v1.0.3-landscape-preview.apk | grep -qx classes.dex
+          stat -c 'Built APK: %n (%s bytes)' release/LiteDirtLauncher-v1.0.3-landscape-preview.apk
       - name: Publish tagged dashboard preview
         run: |
-          gh release create litedirtlauncher-windui-v1.0.2 release/LiteDirtLauncher-v1.0.2-landscape-preview.apk \
+          gh release create litedirtlauncher-windui-v1.0.3 release/LiteDirtLauncher-v1.0.3-landscape-preview.apk \
             --repo "$GITHUB_REPOSITORY" \
-            --title "LiteDirtLauncher v1.0.2 · Landscape Dashboard Preview" \
+            --title "LiteDirtLauncher v1.0.3 · Landscape Dashboard Preview" \
             --latest=false \
-            --notes "Direct APK download (not an Actions ZIP). This standalone LiteDirtLauncher dashboard preview is locked to landscape orientation and uses the wide-screen WindUI style and original icon. It fixes compact-width composition crashes and is not the Zalith-based Minecraft runtime: gameplay, account sign-in, mod installation, touch-control editing, and live Java/RAM/renderer status are not connected. The APK is an actual debug-signed Gradle build; it has not been padded or altered. Source commit: $GITHUB_SHA."
+            --notes "Direct APK download (not an Actions ZIP). This standalone LiteDirtLauncher dashboard preview is locked to landscape orientation. Navigation tabs are Main, Mod/management, .jar, and Settings. The .jar and content screens use sample data; downloading/installing game files and mods is not connected. It is not the Zalith-based Minecraft runtime, and gameplay, sign-in, touch-control editing, and live Java/RAM/renderer status are not connected. The APK is an actual debug-signed Gradle build; it has not been padded or altered. Source commit: $GITHUB_SHA."

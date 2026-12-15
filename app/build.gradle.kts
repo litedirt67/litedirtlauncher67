@@ -12,8 +12,8 @@ android {
         applicationId = "com.litedirt.launcher"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.0.2-preview"
+        versionCode = 5
+        versionName = "1.0.3-preview"
     }
 
     compileOptions {
