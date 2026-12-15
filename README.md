@@ -4,7 +4,7 @@ An Android launcher for Minecraft: Java Edition, built from the open-source Zali
 
 ## Direct APK download
 
-The first original-runtime release, **LiteDirtLauncher v1.0.0**, is built from the pinned Zalith Launcher runtime with LiteDirtLauncher branding, icon, and persistent landscape navigation. Run the **Android builds** workflow manually to build ARM64, ARMv7, x86, x86_64, and universal APKs. CI publishes each as a direct `.apk` asset only when that APK is between 100,000,000 and 300,000,000 bytes. It does not pad or otherwise alter the files to meet the limits; the release assets are APKs, not Actions ZIPs.
+The latest original-runtime release is **LiteDirtLauncher v1.0.1**, following v1.0.0. It adds the custom landscape glass-style Home screen and fixes Mods navigation to pass the selected game's mods-folder path. Download the ARM64, ARMv7, x86, x86_64, or universal APK from the [v1.0.1 release page](https://github.com/litedirt67/litedirtlauncher67/releases/tag/litedirtlauncher-v1.0.1). The **Android builds** workflow builds the five direct `.apk` assets and publishes each only when it is between 100,000,000 and 300,000,000 bytes. It does not pad or otherwise alter files to meet the limits; the release assets are APKs, not Actions ZIPs.
 
 This is a debug-signed build for direct installation/testing, not a Play Store release. Its application ID retains Zalith's upstream ID with a `.debug` suffix. The original runtime build includes Zalith's working game launcher, account management, versions, mods, shaders, and Java/runtime settings. The separate litedirt UI workflow remains a standalone dashboard preview and is not the game runtime.
 
