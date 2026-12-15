@@ -315,7 +315,7 @@ def main() -> None:
                 "    private void openMods() {\n"
                 "        Fragment current = getCurrentFragment();\n"
                 "        if (current == null || current instanceof ModsFragment) return;\n"
-                "        Version version = VersionsManager.getCurrentVersion();\n"
+                "        Version version = VersionsManager.INSTANCE.getCurrentVersion();\n"
                 "        File gameDirectory = version == null ? new File(ProfilePathHome.Companion.getGameHome()) : version.getGameDir();\n"
                 "        File modsDirectory = new File(gameDirectory, \"mods\");\n"
                 "        if (!modsDirectory.isDirectory() && !modsDirectory.mkdirs()) {\n"
