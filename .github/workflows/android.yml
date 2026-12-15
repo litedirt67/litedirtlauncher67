@@ -131,18 +131,18 @@ jobs:
               exit 1
             fi
             case "$arch" in
-              arm64) filename="LiteDirtLauncher-v1.0.2-arm64-v8a.apk" ;;
-              arm) filename="LiteDirtLauncher-v1.0.2-armeabi-v7a.apk" ;;
-              x86) filename="LiteDirtLauncher-v1.0.2-x86.apk" ;;
-              x86_64) filename="LiteDirtLauncher-v1.0.2-x86_64.apk" ;;
-              all) filename="LiteDirtLauncher-v1.0.2-universal.apk" ;;
+              arm64) filename="LiteDirtLauncher-v1.0.3-arm64-v8a.apk" ;;
+              arm) filename="LiteDirtLauncher-v1.0.3-armeabi-v7a.apk" ;;
+              x86) filename="LiteDirtLauncher-v1.0.3-x86.apk" ;;
+              x86_64) filename="LiteDirtLauncher-v1.0.3-x86_64.apk" ;;
+              all) filename="LiteDirtLauncher-v1.0.3-universal.apk" ;;
             esac
             cp "$apk" "$GITHUB_WORKSPACE/release/$filename"
           done
       - name: Publish direct APK downloads
         run: |
-          tag="litedirtlauncher-v1.0.2"
+          tag="litedirtlauncher-v1.0.3"
           gh release create "$tag" release/*.apk \
             --repo "$GITHUB_REPOSITORY" \
-            --title "LiteDirtLauncher v1.0.2" \
-            --notes "LiteDirtLauncher runtime update with Mojo's OpenLTW renderer available on GLES 3 devices, alongside the original glass-style Home screen and Mods path fix. OpenLTW is built from MojoLauncher/LTW commit b8503f8509cc8dafb6ec2b909cd4b533bc941062 and bundled as an optional renderer; GL4ES remains the default. Direct APK assets for ARM64, ARMv7, x86, x86_64, and universal builds (not Actions ZIPs). Each APK is published only when the unmodified APK is between 100,000,000 and 300,000,000 bytes. Built from Zalith Launcher source commit 6550846bb8e9496d8c83ed8b3b8d924a1e7b3e1d. Debug-signed builds retain the upstream Android application ID with a .debug suffix. Zalith Launcher is GPL-3.0; OpenLTW is LGPL-3.0; sources: https://github.com/ZalithLauncher/ZalithLauncher/tree/6550846bb8e9496d8c83ed8b3b8d924a1e7b3e1d and https://github.com/MojoLauncher/LTW/tree/b8503f8509cc8dafb6ec2b909cd4b533bc941062 . Overlay and build steps: https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/.github/scripts/apply-runtime-overlay.py"
+            --title "LiteDirtLauncher v1.0.3" \
+            --notes "LiteDirtLauncher runtime update: adds a native Anarchy server shortcut with locally saved name/address/port, copy-to-clipboard, launch of the selected game version, and direct access to its Mods folder. Minecraft's multiplayer server list is not edited automatically; add the copied address in-game. Fixes Mods navigation by always passing the required root_path, including when no version is selected. Keeps Mojo OpenLTW optional on GLES 3 devices and GL4ES as the default. Direct APK assets for ARM64, ARMv7, x86, x86_64, and universal builds (not Actions ZIPs). Each APK is published only when the unmodified APK is between 100,000,000 and 300,000,000 bytes. Built from Zalith Launcher source commit 6550846bb8e9496d8c83ed8b3b8d924a1e7b3e1d. Debug-signed builds retain the upstream Android application ID with a .debug suffix. Source licenses: Zalith Launcher GPL-3.0; OpenLTW LGPL-3.0. Sources: https://github.com/ZalithLauncher/ZalithLauncher/tree/6550846bb8e9496d8c83ed8b3b8d924a1e7b3e1d and https://github.com/MojoLauncher/LTW/tree/b8503f8509cc8dafb6ec2b909cd4b533bc941062. Overlay and build steps: https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/.github/scripts/apply-runtime-overlay.py"

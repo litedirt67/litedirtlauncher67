@@ -58,6 +58,12 @@ def main() -> None:
             android:text="@string/litedirt_nav_home" />
 
         <TextView
+            android:id="@+id/nav_anarchy"
+            style="@style/LiteDirtNavigationItem"
+            android:drawableStart="@drawable/litedirt_nav_anarchy"
+            android:text="@string/litedirt_nav_anarchy" />
+
+        <TextView
             android:id="@+id/nav_versions"
             style="@style/LiteDirtNavigationItem"
             android:drawableStart="@drawable/litedirt_nav_versions"
@@ -183,6 +189,7 @@ def main() -> None:
     strings.write_text(
         """<resources>
     <string name="litedirt_nav_home">Home</string>
+    <string name="litedirt_nav_anarchy">Anarchy</string>
     <string name="litedirt_nav_versions">Versions</string>
     <string name="litedirt_nav_mods">Mods &amp; Shaders</string>
     <string name="litedirt_nav_accounts">Accounts</string>
@@ -237,8 +244,13 @@ def main() -> None:
     runtime_ui = repository / ".github/runtime-ui"
     resources = module / "src/main/res"
     shutil.copyfile(runtime_ui / "fragment_launcher.xml", resources / "layout/fragment_launcher.xml")
+    shutil.copyfile(runtime_ui / "fragment_anarchy.xml", resources / "layout/fragment_anarchy.xml")
+    shutil.copyfile(
+        runtime_ui / "AnarchyProfileFragment.java",
+        module / "src/main/java/net/kdt/pojavlaunch/AnarchyProfileFragment.java",
+    )
     for asset in runtime_ui.glob("*.xml"):
-        if asset.name != "fragment_launcher.xml":
+        if asset.name.startswith("litedirt_"):
             shutil.copyfile(asset, resources / "drawable" / asset.name)
 
     original_icon = repository / "app/src/main/res"
@@ -291,8 +303,8 @@ def main() -> None:
         [
             ("launcher_name=ZalithLauncher", "launcher_name=LiteDirtLauncher", "launcher display name"),
             ("launcher_app_name=Zalith Launcher", "launcher_app_name=LiteDirtLauncher", "launcher app name"),
-            ("launcher_version_code=141400", "launcher_version_code=141403", "launcher upgrade version code"),
-            ("launcher_version_name=1.4.1.4", "launcher_version_name=1.0.2", "launcher release version"),
+            ("launcher_version_code=141400", "launcher_version_code=141404", "launcher upgrade version code"),
+            ("launcher_version_name=1.4.1.4", "launcher_version_name=1.0.3", "launcher release version"),
         ],
     )
 
@@ -343,6 +355,7 @@ def main() -> None:
                 "        mSettingsButtonWrapper = new SettingsButtonWrapper(binding.settingButton);",
                 "        mSettingsButtonWrapper = new SettingsButtonWrapper(binding.settingButton);\n"
                 "        binding.navHome.setOnClickListener(v -> navigateTo(MainMenuFragment.class, MainMenuFragment.TAG));\n"
+                "        binding.navAnarchy.setOnClickListener(v -> navigateTo(AnarchyProfileFragment.class, AnarchyProfileFragment.TAG));\n"
                 "        binding.navVersions.setOnClickListener(v -> navigateTo(VersionsListFragment.class, VersionsListFragment.TAG));\n"
                 "        binding.navMods.setOnClickListener(v -> openMods());\n"
                 "        binding.navAccounts.setOnClickListener(v -> navigateTo(AccountFragment.class, AccountFragment.TAG));\n"
@@ -380,6 +393,7 @@ def main() -> None:
                 "    private void updateNavigationSelection(Fragment fragment) {\n"
                 "        if (binding == null || fragment == null) return;\n"
                 "        binding.navHome.setSelected(fragment instanceof MainMenuFragment);\n"
+                "        binding.navAnarchy.setSelected(fragment instanceof AnarchyProfileFragment);\n"
                 "        binding.navVersions.setSelected(fragment instanceof VersionsListFragment);\n"
                 "        binding.navMods.setSelected(fragment instanceof ModsFragment);\n"
                 "        binding.navAccounts.setSelected(fragment instanceof AccountFragment);\n"
@@ -388,6 +402,34 @@ def main() -> None:
                 "\n"
                 "    private void processViews() {",
                 "runtime destination navigation methods",
+            ),
+        ],
+    )
+
+    main_menu = module / "src/main/java/net/kdt/pojavlaunch/fragments/MainMenuFragment.java"
+    write_replacements(
+        main_menu,
+        [
+            (
+                "import com.movtery.zalithlauncher.InfoCenter;\n",
+                "",
+                "upstream About label import",
+            ),
+            (
+                "import com.movtery.zalithlauncher.ui.fragment.AboutFragment;\n",
+                "",
+                "upstream About fragment import",
+            ),
+            (
+                '        binding.aboutText.setText(InfoCenter.replaceName(requireActivity(), R.string.about_tab));\n'
+                '        binding.aboutButton.setOnClickListener(v -> ZHTools.swapFragmentWithAnim(this, AboutFragment.class, AboutFragment.TAG, null));',
+                '        binding.aboutText.setText("About LiteDirtLauncher");\n'
+                '        binding.aboutButton.setOnClickListener(v -> new android.app.AlertDialog.Builder(requireContext())\n'
+                '                .setTitle("About LiteDirtLauncher")\n'
+                '                .setMessage("An independent Android launcher for Minecraft: Java Edition. This runtime incorporates GPL-3.0 and LGPL-3.0 open-source components. Source and license notices: github.com/litedirt67/litedirtlauncher67.")\n'
+                '                .setPositiveButton(android.R.string.ok, null)\n'
+                '                .show());',
+                "independent LiteDirt About dialog",
             ),
         ],
     )

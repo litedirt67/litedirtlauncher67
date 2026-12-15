@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="18dp">
+
+    <LinearLayout
+        android:id="@+id/anarchy_intro_panel"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/litedirt_panel"
+        android:orientation="vertical"
+        android:padding="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/anarchy_setup_panel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.43">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="LITEDIRT  /  FIELD PROFILE"
+            android:textColor="#FFC6DDF2"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Anarchy,\nyour own way."
+            android:textColor="#FFF2F6FA"
+            android:textSize="27sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="9dp"
+            android:text="Keep a server destination with this launcher, prepare a real game profile, and manage its client mods."
+            android:textColor="#FFB7C3CE"
+            android:textSize="13sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="bottom"
+            android:text="No bundled cheats, exploit modules, or anti-cheat bypasses. Your saved address stays on this device; add it to Multiplayer after the game opens."
+            android:textColor="#FF91A2B1"
+            android:textSize="11sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/anarchy_play"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="5dp"
+                android:layout_weight="1"
+                android:backgroundTint="#FFC6DDF2"
+                android:text="PLAY SELECTED VERSION"
+                android:textColor="#FF111720"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/anarchy_versions"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="5dp"
+                android:layout_weight="1"
+                android:backgroundTint="#FF344658"
+                android:text="VERSIONS"
+                android:textColor="#FFF2F6FA"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/anarchy_setup_panel"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="10dp"
+        android:background="@drawable/litedirt_panel"
+        android:orientation="vertical"
+        android:padding="18dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/anarchy_intro_panel"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SERVER SHORTCUT"
+            android:textColor="#FFC6DDF2"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/anarchy_server_name"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="7dp"
+            android:background="@drawable/litedirt_status_chip"
+            android:hint="Profile name (optional)"
+            android:inputType="textCapSentences"
+            android:paddingHorizontal="12dp"
+            android:singleLine="true"
+            android:textColor="#FFF2F6FA"
+            android:textColorHint="#FF91A2B1"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/anarchy_server_host"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/litedirt_status_chip"
+                android:hint="Server address"
+                android:inputType="textUri"
+                android:paddingHorizontal="12dp"
+                android:singleLine="true"
+                android:textColor="#FFF2F6FA"
+                android:textColorHint="#FF91A2B1"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/anarchy_server_port"
+                android:layout_width="82dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="5dp"
+                android:background="@drawable/litedirt_status_chip"
+                android:hint="25565"
+                android:inputType="number"
+                android:paddingHorizontal="10dp"
+                android:singleLine="true"
+                android:textColor="#FFF2F6FA"
+                android:textColorHint="#FF91A2B1"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/anarchy_status"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="7dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:text="The address is saved locally as a quick-connect note."
+            android:textColor="#FF91A2B1"
+            android:textSize="11sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/anarchy_save"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_marginEnd="5dp"
+                android:layout_weight="1"
+                android:backgroundTint="#FF344658"
+                android:text="SAVE ADDRESS"
+                android:textColor="#FFF2F6FA"
+                android:textSize="10sp" />
+
+            <Button
+                android:id="@+id/anarchy_copy"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_marginStart="5dp"
+                android:layout_weight="1"
+                android:backgroundTint="#FF344658"
+                android:text="COPY ADDRESS"
+                android:textColor="#FFF2F6FA"
+                android:textSize="10sp" />
+
+            <Button
+                android:id="@+id/anarchy_mods"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:backgroundTint="#FF344658"
+                android:text="CLIENT MODS"
+                android:textColor="#FFF2F6FA"
+                android:textSize="10sp" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

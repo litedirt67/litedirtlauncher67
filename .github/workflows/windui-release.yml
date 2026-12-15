@@ -1,4 +1,4 @@
-name: LiteDirtLauncher UI release
+name: LiteDirtLauncher hub release
 
 on:
   workflow_dispatch:
@@ -20,20 +20,20 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Build dashboard preview APK
+      - name: Build companion hub APK
         run: |
           gradle assembleDebug
           test -s app/build/outputs/apk/debug/app-debug.apk
           mkdir -p release
-          cp app/build/outputs/apk/debug/app-debug.apk release/LiteDirtLauncher-v1.0.4-landscape-preview.apk
-          unzip -tq release/LiteDirtLauncher-v1.0.4-landscape-preview.apk
-          unzip -Z1 release/LiteDirtLauncher-v1.0.4-landscape-preview.apk | grep -qx AndroidManifest.xml
-          unzip -Z1 release/LiteDirtLauncher-v1.0.4-landscape-preview.apk | grep -qx classes.dex
-          stat -c 'Built APK: %n (%s bytes)' release/LiteDirtLauncher-v1.0.4-landscape-preview.apk
-      - name: Publish tagged dashboard preview
+          cp app/build/outputs/apk/debug/app-debug.apk release/LiteDirtLauncher-v1.0.5-hub.apk
+          unzip -tq release/LiteDirtLauncher-v1.0.5-hub.apk
+          unzip -Z1 release/LiteDirtLauncher-v1.0.5-hub.apk | grep -qx AndroidManifest.xml
+          unzip -Z1 release/LiteDirtLauncher-v1.0.5-hub.apk | grep -qx classes.dex
+          stat -c 'Built APK: %n (%s bytes)' release/LiteDirtLauncher-v1.0.5-hub.apk
+      - name: Publish tagged hub APK
         run: |
-          gh release create litedirtlauncher-windui-v1.0.4 release/LiteDirtLauncher-v1.0.4-landscape-preview.apk \
+          gh release create litedirtlauncher-hub-v1.0.5 release/LiteDirtLauncher-v1.0.5-hub.apk \
             --repo "$GITHUB_REPOSITORY" \
-            --title "LiteDirtLauncher v1.0.4 · WindUI Landscape Preview" \
+            --title "LiteDirtLauncher Hub v1.0.5" \
             --latest=false \
-            --notes "Direct APK download (not an Actions ZIP). This landscape-only WindUI preview follows the supplied interface reference with Home, Versions, Mods & Shaders, Accounts, and Settings tabs. It includes sample version instances, sample mod/resource/shader entries, local preview toggles, and a Java/runtime settings overview. Game launching, authentication, downloads/installs, renderer changes, and Java/RAM settings are not connected to the runtime. The APK is an actual debug-signed Gradle build and has not been padded or altered. Source commit: $GITHUB_SHA."
+            --notes "Direct debug-signed APK download (not an Actions ZIP). The original landscape LiteDirtLauncher hub opens the separate game runtime, guides its installation, and stores/copies an Anarchy server address. The address must be added to Minecraft Multiplayer manually; the hub does not install modpacks or modify game/server behavior. Install the separate LiteDirtLauncher v1.0.3 runtime for the actual game, versions, account, and mods features. Source commit: $GITHUB_SHA."
