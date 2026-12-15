@@ -8,7 +8,9 @@ Run the **Android builds** workflow manually to build ARM64, ARMv7, x86, x86_64,
 
 This is a debug-signed build for direct installation/testing, not a Play Store release. Its application ID retains Zalith's upstream ID with a `.debug` suffix. The app includes Zalith's launcher/runtime features; the separate litedirt UI workflow is still a visual prototype and is not the engine-backed release.
 
-The Compose prototype uses an original **WindUI Fluid Glass** theme and custom-drawn launcher mark and glyphs; it does not bundle third-party icon packs or UI kits. Its renderer preview includes Mojo LTW and Turnip/Vulkan options, but these controls are not yet wired to the released launcher's runtime.
+The Compose dashboard uses an original dark-glass, wide-screen style based on the provided mockup, with custom-drawn voxel scenery, launcher mark, and navigation glyphs; it does not bundle third-party icon packs or UI kits. Mojo LTW and Turnip/Vulkan choices are visual previews, not live renderer settings.
+
+The wide-screen dashboard preview is built and released separately from the Zalith runtime. The `LiteDirtLauncher UI release` workflow creates the tagged `litedirtlauncher-windui-v1.0.0` release with a direct debug APK. The dashboard's sample profiles, game launch, account, renderer, and device-status controls are clearly marked preview-only.
 
 ## Source and licenses
 

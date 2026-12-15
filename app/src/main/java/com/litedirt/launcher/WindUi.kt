@@ -32,20 +32,21 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-internal val Night = Color(0xFF07111A)
-internal val Panel = Color(0xD9162530)
-internal val PanelRaised = Color(0xE51D303A)
-internal val Ink = Color(0xFF07111A)
-internal val TextPrimary = Color(0xFFEAF6F5)
-internal val Muted = Color(0xFF91A9AE)
-internal val Aqua = Color(0xFF73E9D4)
-internal val Mint = Color(0xFFB4F18B)
-internal val Violet = Color(0xFF9E9EFF)
-internal val GlassLine = Color(0x29FFFFFF)
+internal val Night = Color(0xFF10151E)
+internal val Panel = Color(0xD9222C38)
+internal val PanelRaised = Color(0xE52B3643)
+internal val Ink = Color(0xFF10151E)
+internal val TextPrimary = Color(0xFFF0F3F7)
+internal val Muted = Color(0xFFA0ACB8)
+internal val Aqua = Color(0xFFB7D7F2)
+internal val Mint = Color(0xFFD4E3EF)
+internal val Violet = Color(0xFF9EACC4)
+internal val GlassLine = Color(0x36FFFFFF)
 
 internal enum class WindGlyph {
     Home, Versions, Library, Settings, Play, Download, Profile, Chevron, Check,
-    Search, Spark, Cube, Back, Mods, Globe, Shader, Folder, Plus
+    Search, Spark, Cube, Back, Mods, Globe, Shader, Folder, Plus,
+    Account, Java, Memory, Touch, Moon, Scene
 }
 
 @Composable
@@ -61,12 +62,12 @@ internal fun WindBackground(modifier: Modifier = Modifier) {
         label = "fluid-drift",
     )
     Canvas(modifier.fillMaxSize()) {
-        drawRect(Brush.verticalGradient(listOf(Color(0xFF0A1921), Night, Color(0xFF0B111B))))
+        drawRect(Brush.verticalGradient(listOf(Color(0xFF19232F), Night, Color(0xFF111721))))
         val firstCenter = androidx.compose.ui.geometry.Offset(size.width * (0.12f + drift * 0.22f), size.height * 0.12f)
         val secondCenter = androidx.compose.ui.geometry.Offset(size.width * (0.92f - drift * 0.16f), size.height * 0.56f)
         drawCircle(
             brush = Brush.radialGradient(
-                colors = listOf(Aqua.copy(alpha = 0.18f), Aqua.copy(alpha = 0.045f), Color.Transparent),
+                colors = listOf(Aqua.copy(alpha = 0.15f), Aqua.copy(alpha = 0.04f), Color.Transparent),
                 center = firstCenter,
                 radius = size.minDimension * 0.72f,
             ),
@@ -75,7 +76,7 @@ internal fun WindBackground(modifier: Modifier = Modifier) {
         )
         drawCircle(
             brush = Brush.radialGradient(
-                colors = listOf(Violet.copy(alpha = 0.12f), Violet.copy(alpha = 0.035f), Color.Transparent),
+                colors = listOf(Violet.copy(alpha = 0.14f), Violet.copy(alpha = 0.04f), Color.Transparent),
                 center = secondCenter,
                 radius = size.minDimension * 0.62f,
             ),
@@ -209,6 +210,38 @@ internal fun WindGlyphIcon(
                     WindGlyph.Plus -> {
                         segment(12f, 5f, 12f, 19f)
                         segment(5f, 12f, 19f, 12f)
+                    }
+                    WindGlyph.Account -> {
+                        drawCircle(tint, 4f, androidx.compose.ui.geometry.Offset(12f, 8f), style = line)
+                        drawArc(tint, 195f, 150f, false, androidx.compose.ui.geometry.Offset(4f, 12f), androidx.compose.ui.geometry.Size(16f, 11f), style = line)
+                    }
+                    WindGlyph.Java -> {
+                        drawArc(tint, 180f, 180f, false, androidx.compose.ui.geometry.Offset(5f, 8f), androidx.compose.ui.geometry.Size(14f, 10f), style = line)
+                        segment(6f, 16f, 18f, 16f)
+                        drawPath(path(9f, 5f, 7f, 3f, 10f, 2f, 8f, 0f), tint, style = line)
+                        drawPath(path(13f, 6f, 15f, 4f, 13f, 2f), tint, style = line)
+                        segment(7f, 20f, 17f, 20f)
+                    }
+                    WindGlyph.Memory -> {
+                        drawRoundRect(tint, androidx.compose.ui.geometry.Offset(3f, 6f), androidx.compose.ui.geometry.Size(18f, 12f), androidx.compose.ui.geometry.CornerRadius(2f), style = line)
+                        listOf(7f, 11f, 15f, 19f).forEach { x ->
+                            segment(x, 3f, x, 6f)
+                            segment(x, 18f, x, 21f)
+                        }
+                        segment(7f, 10f, 9f, 10f)
+                        segment(13f, 10f, 17f, 10f)
+                        segment(7f, 14f, 17f, 14f)
+                    }
+                    WindGlyph.Touch -> {
+                        drawCircle(tint, 3f, androidx.compose.ui.geometry.Offset(12f, 6f), style = line)
+                        drawPath(path(10f, 9f, 10f, 20f, 7f, 16f, 5f, 17f, 9f, 22f, 15f, 22f, 18f, 18f, 18f, 12f, 15f, 12f, 15f, 16f, 14f, 9f), tint, style = line)
+                    }
+                    WindGlyph.Moon -> {
+                        drawPath(path(19f, 15f, 17f, 19f, 13f, 21f, 8f, 20f, 5f, 17f, 4f, 12f, 6f, 7f, 11f, 4f, 16f, 5f, 13f, 8f, 12f, 12f, 14f, 15f, 19f, 15f), tint, style = line)
+                    }
+                    WindGlyph.Scene -> {
+                        drawCircle(tint, 2.2f, androidx.compose.ui.geometry.Offset(17f, 7f))
+                        drawPath(path(3f, 19f, 8f, 12f, 11f, 16f, 15f, 10f, 21f, 19f, 3f, 19f), tint, style = line)
                     }
                 }
             }
