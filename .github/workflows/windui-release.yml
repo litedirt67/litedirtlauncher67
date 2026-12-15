@@ -25,15 +25,15 @@ jobs:
           gradle assembleDebug
           test -s app/build/outputs/apk/debug/app-debug.apk
           mkdir -p release
-          cp app/build/outputs/apk/debug/app-debug.apk release/LiteDirtLauncher-v1.0.0-dashboard-preview.apk
-          unzip -tq release/LiteDirtLauncher-v1.0.0-dashboard-preview.apk
-          unzip -Z1 release/LiteDirtLauncher-v1.0.0-dashboard-preview.apk | grep -qx AndroidManifest.xml
-          unzip -Z1 release/LiteDirtLauncher-v1.0.0-dashboard-preview.apk | grep -qx classes.dex
-          stat -c 'Built APK: %n (%s bytes)' release/LiteDirtLauncher-v1.0.0-dashboard-preview.apk
+          cp app/build/outputs/apk/debug/app-debug.apk release/LiteDirtLauncher-v1.0.1-dashboard-preview.apk
+          unzip -tq release/LiteDirtLauncher-v1.0.1-dashboard-preview.apk
+          unzip -Z1 release/LiteDirtLauncher-v1.0.1-dashboard-preview.apk | grep -qx AndroidManifest.xml
+          unzip -Z1 release/LiteDirtLauncher-v1.0.1-dashboard-preview.apk | grep -qx classes.dex
+          stat -c 'Built APK: %n (%s bytes)' release/LiteDirtLauncher-v1.0.1-dashboard-preview.apk
       - name: Publish tagged dashboard preview
         run: |
-          gh release create litedirtlauncher-windui-v1.0.0 release/LiteDirtLauncher-v1.0.0-dashboard-preview.apk \
+          gh release create litedirtlauncher-windui-v1.0.1 release/LiteDirtLauncher-v1.0.1-dashboard-preview.apk \
             --repo "$GITHUB_REPOSITORY" \
-            --title "LiteDirtLauncher v1.0.0 · Dashboard Preview" \
+            --title "LiteDirtLauncher v1.0.1 · Dashboard Preview" \
             --latest=false \
-            --notes "Direct APK download (not an Actions ZIP). This is the standalone LiteDirtLauncher dashboard preview with the new wide-screen UI style and original icon. It is not the Zalith-based Minecraft runtime: gameplay, account sign-in, mod installation, touch-control editing, and live Java/RAM/renderer status are not connected in this preview. The APK is an actual debug-signed Gradle build; it has not been padded or altered. Source commit: $GITHUB_SHA."
+            --notes "Direct APK download (not an Actions ZIP). This is the standalone LiteDirtLauncher dashboard preview with the new wide-screen UI style and original icon. It fixes a compact-width composition crash by applying a weighted hero layout only in wide mode. It is not the Zalith-based Minecraft runtime: gameplay, account sign-in, mod installation, touch-control editing, and live Java/RAM/renderer status are not connected in this preview. The APK is an actual debug-signed Gradle build; it has not been padded or altered. Source commit: $GITHUB_SHA."

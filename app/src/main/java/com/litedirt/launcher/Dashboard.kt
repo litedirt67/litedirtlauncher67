@@ -7,7 +7,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -22,6 +21,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
@@ -52,33 +52,34 @@ import androidx.compose.ui.unit.sp
 internal fun DashboardScreen(
     playerName: String,
     selectedVersion: String,
+    wide: Boolean,
     onVersionChange: (String) -> Unit,
     onPlay: () -> Unit,
     onAccounts: () -> Unit,
     onMods: () -> Unit,
     onTouchControls: () -> Unit,
 ) {
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        val wide = maxWidth >= 820.dp
-        Column(
-            Modifier.fillMaxSize().padding(horizontal = if (wide) 22.dp else 15.dp, vertical = 13.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .weight(if (wide) 1f else 0f, fill = wide)
-                    .heightIn(min = if (wide) 300.dp else 0.dp)
-                    .then(if (wide) Modifier else Modifier.height(350.dp)),
-            ) {
-                GameHero(
-                    selectedVersion = selectedVersion,
-                    onVersionChange = onVersionChange,
-                    onPlay = onPlay,
-                    wide = wide,
-                )
-            }
-            if (wide) {
+    val dashboardModifier = Modifier.fillMaxSize()
+        .padding(horizontal = if (wide) 22.dp else 15.dp, vertical = 13.dp)
+        .then(if (wide) Modifier else Modifier.verticalScroll(rememberScrollState()))
+    Column(
+        dashboardModifier,
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        val heroModifier = if (wide) {
+            Modifier.fillMaxWidth().weight(1f).heightIn(min = 300.dp)
+        } else {
+            Modifier.fillMaxWidth().height(350.dp)
+        }
+        Box(heroModifier) {
+            GameHero(
+                selectedVersion = selectedVersion,
+                onVersionChange = onVersionChange,
+                onPlay = onPlay,
+                wide = wide,
+            )
+        }
+        if (wide) {
                 Row(Modifier.fillMaxWidth().height(132.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     DashboardInfoCard(
                         modifier = Modifier.weight(1f).fillMaxHeight(),
@@ -108,7 +109,7 @@ internal fun DashboardScreen(
                         onClick = onTouchControls,
                     )
                 }
-            } else {
+        } else {
                 Row(
                     Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -147,7 +148,6 @@ internal fun DashboardScreen(
                     fontSize = 10.sp,
                     modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 5.dp),
                 )
-            }
         }
     }
 }

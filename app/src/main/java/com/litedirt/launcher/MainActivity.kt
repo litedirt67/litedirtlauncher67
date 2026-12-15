@@ -118,6 +118,7 @@ private fun LauncherApp() {
                                 Destination.Home -> DashboardScreen(
                                     playerName = playerName,
                                     selectedVersion = selectedVersion,
+                                    wide = wideLayout,
                                     onVersionChange = { selectedVersion = it },
                                     onPlay = { showLaunchInfo = true },
                                     onAccounts = { destination = Destination.Accounts },
