@@ -116,18 +116,18 @@ jobs:
               exit 1
             fi
             case "$arch" in
-              arm64) filename="LiteDirtLauncher-v1.0.0-arm64-v8a.apk" ;;
-              arm) filename="LiteDirtLauncher-v1.0.0-armeabi-v7a.apk" ;;
-              x86) filename="LiteDirtLauncher-v1.0.0-x86.apk" ;;
-              x86_64) filename="LiteDirtLauncher-v1.0.0-x86_64.apk" ;;
-              all) filename="LiteDirtLauncher-v1.0.0-universal.apk" ;;
+              arm64) filename="LiteDirtLauncher-v1.0.1-arm64-v8a.apk" ;;
+              arm) filename="LiteDirtLauncher-v1.0.1-armeabi-v7a.apk" ;;
+              x86) filename="LiteDirtLauncher-v1.0.1-x86.apk" ;;
+              x86_64) filename="LiteDirtLauncher-v1.0.1-x86_64.apk" ;;
+              all) filename="LiteDirtLauncher-v1.0.1-universal.apk" ;;
             esac
             cp "$apk" "$GITHUB_WORKSPACE/release/$filename"
           done
       - name: Publish direct APK downloads
         run: |
-          tag="litedirtlauncher-v1.0.0"
+          tag="litedirtlauncher-v1.0.1"
           gh release create "$tag" release/*.apk \
             --repo "$GITHUB_REPOSITORY" \
-            --title "LiteDirtLauncher v1.0.0" \
-            --notes "First LiteDirtLauncher runtime release. Direct APK assets for ARM64, ARMv7, x86, x86_64, and universal builds (not Actions ZIPs). Each APK is published only when the unmodified APK is between 100,000,000 and 300,000,000 bytes. Built from Zalith Launcher source commit 6550846bb8e9496d8c83ed8b3b8d924a1e7b3e1d with the LiteDirtLauncher landscape navigation rail and original launcher icon applied; the upstream game runtime, versions, account management, mods/shaders, and Java settings remain functional. Debug-signed builds retain the upstream Android application ID with a .debug suffix. Zalith Launcher is GPL-3.0; source: https://github.com/ZalithLauncher/ZalithLauncher/tree/6550846bb8e9496d8c83ed8b3b8d924a1e7b3e1d . Overlay and build steps: https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/.github/scripts/apply-runtime-overlay.py"
+            --title "LiteDirtLauncher v1.0.1" \
+            --notes "LiteDirtLauncher runtime update with an original landscape glass-style Home screen and a Mods navigation fix that supplies its required game-directory path. Direct APK assets for ARM64, ARMv7, x86, x86_64, and universal builds (not Actions ZIPs). Each APK is published only when the unmodified APK is between 100,000,000 and 300,000,000 bytes. Built from Zalith Launcher source commit 6550846bb8e9496d8c83ed8b3b8d924a1e7b3e1d with LiteDirtLauncher navigation, original icons, and Home design applied; the upstream game runtime, versions, account management, mods/shaders, and Java settings remain functional. Debug-signed builds retain the upstream Android application ID with a .debug suffix. Zalith Launcher is GPL-3.0; source: https://github.com/ZalithLauncher/ZalithLauncher/tree/6550846bb8e9496d8c83ed8b3b8d924a1e7b3e1d . Overlay and build steps: https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/.github/scripts/apply-runtime-overlay.py"

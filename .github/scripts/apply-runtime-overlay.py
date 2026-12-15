@@ -30,7 +30,7 @@ def main() -> None:
         android:id="@+id/navigation_rail"
         android:layout_width="160dp"
         android:layout_height="match_parent"
-        android:background="#EE202B38"
+        android:background="@drawable/litedirt_rail_glass"
         android:elevation="6dp"
         android:orientation="vertical"
         android:paddingHorizontal="10dp"
@@ -51,31 +51,31 @@ def main() -> None:
         <TextView
             android:id="@+id/nav_home"
             style="@style/LiteDirtNavigationItem"
-            android:drawableStart="@drawable/ic_menu_home"
+            android:drawableStart="@drawable/litedirt_nav_home"
             android:text="@string/litedirt_nav_home" />
 
         <TextView
             android:id="@+id/nav_versions"
             style="@style/LiteDirtNavigationItem"
-            android:drawableStart="@drawable/ic_java"
+            android:drawableStart="@drawable/litedirt_nav_versions"
             android:text="@string/litedirt_nav_versions" />
 
         <TextView
             android:id="@+id/nav_mods"
             style="@style/LiteDirtNavigationItem"
-            android:drawableStart="@drawable/ic_profile_mods"
+            android:drawableStart="@drawable/litedirt_nav_mods"
             android:text="@string/litedirt_nav_mods" />
 
         <TextView
             android:id="@+id/nav_accounts"
             style="@style/LiteDirtNavigationItem"
-            android:drawableStart="@drawable/ic_about"
+            android:drawableStart="@drawable/litedirt_nav_accounts"
             android:text="@string/litedirt_nav_accounts" />
 
         <TextView
             android:id="@+id/nav_settings"
             style="@style/LiteDirtNavigationItem"
-            android:drawableStart="@drawable/ic_menu_settings"
+            android:drawableStart="@drawable/litedirt_nav_settings"
             android:text="@string/litedirt_nav_settings" />
 
         <View
@@ -105,6 +105,11 @@ def main() -> None:
                 '        android:id="@+id/top_layout"\n'
                 '        android:layout_width="0dp"',
                 "launcher top bar",
+            ),
+            (
+                '        android:background="@color/background_menu_top"',
+                '        android:background="@drawable/litedirt_top_glass"',
+                "custom top bar background",
             ),
             (
                 '        app:layout_constraintTop_toTopOf="parent">\n\n'
@@ -179,6 +184,7 @@ def main() -> None:
     <string name="litedirt_nav_mods">Mods &amp; Shaders</string>
     <string name="litedirt_nav_accounts">Accounts</string>
     <string name="litedirt_nav_settings">Settings</string>
+    <string name="litedirt_mods_directory_error">Could not create mods folder: %1$s</string>
 </resources>
 """
     )
@@ -224,7 +230,15 @@ def main() -> None:
 """
     )
 
-    original_icon = Path(__file__).resolve().parents[2] / "app/src/main/res"
+    repository = Path(__file__).resolve().parents[2]
+    runtime_ui = repository / ".github/runtime-ui"
+    resources = module / "src/main/res"
+    shutil.copyfile(runtime_ui / "fragment_launcher.xml", resources / "layout/fragment_launcher.xml")
+    for asset in runtime_ui.glob("*.xml"):
+        if asset.name != "fragment_launcher.xml":
+            shutil.copyfile(asset, resources / "drawable" / asset.name)
+
+    original_icon = repository / "app/src/main/res"
     for relative in (
         "drawable/litedirt_launcher_mark.xml",
         "mipmap-anydpi-v26/ic_launcher.xml",
@@ -256,8 +270,8 @@ def main() -> None:
         [
             ("launcher_name=ZalithLauncher", "launcher_name=LiteDirtLauncher", "launcher display name"),
             ("launcher_app_name=Zalith Launcher", "launcher_app_name=LiteDirtLauncher", "launcher app name"),
-            ("launcher_version_code=141400", "launcher_version_code=141401", "launcher upgrade version code"),
-            ("launcher_version_name=1.4.1.4", "launcher_version_name=1.0.0", "launcher release version"),
+            ("launcher_version_code=141400", "launcher_version_code=141402", "launcher upgrade version code"),
+            ("launcher_version_name=1.4.1.4", "launcher_version_name=1.0.1", "launcher release version"),
         ],
     )
 
@@ -269,7 +283,8 @@ def main() -> None:
                 "import com.movtery.zalithlauncher.ui.fragment.DownloadFragment;",
                 "import com.movtery.zalithlauncher.ui.fragment.DownloadFragment;\n"
                 "import com.movtery.zalithlauncher.ui.fragment.ModsFragment;\n"
-                "import com.movtery.zalithlauncher.ui.fragment.VersionsListFragment;",
+                "import com.movtery.zalithlauncher.ui.fragment.VersionsListFragment;\n"
+                "import com.movtery.zalithlauncher.feature.customprofilepath.ProfilePathHome;",
                 "runtime destination imports",
             ),
             (
@@ -289,7 +304,7 @@ def main() -> None:
                 "        mSettingsButtonWrapper = new SettingsButtonWrapper(binding.settingButton);\n"
                 "        binding.navHome.setOnClickListener(v -> navigateTo(MainMenuFragment.class, MainMenuFragment.TAG));\n"
                 "        binding.navVersions.setOnClickListener(v -> navigateTo(VersionsListFragment.class, VersionsListFragment.TAG));\n"
-                "        binding.navMods.setOnClickListener(v -> navigateTo(ModsFragment.class, ModsFragment.TAG));\n"
+                "        binding.navMods.setOnClickListener(v -> openMods());\n"
                 "        binding.navAccounts.setOnClickListener(v -> navigateTo(AccountFragment.class, AccountFragment.TAG));\n"
                 "        binding.navSettings.setOnClickListener(v -> navigateTo(SettingsFragment.class, SettingsFragment.TAG));\n"
                 "        updateNavigationSelection(getCurrentFragment());",
@@ -297,6 +312,21 @@ def main() -> None:
             ),
             (
                 "    private void processViews() {",
+                "    private void openMods() {\n"
+                "        Fragment current = getCurrentFragment();\n"
+                "        if (current == null || current instanceof ModsFragment) return;\n"
+                "        Version version = VersionsManager.getCurrentVersion();\n"
+                "        File gameDirectory = version == null ? new File(ProfilePathHome.Companion.getGameHome()) : version.getGameDir();\n"
+                "        File modsDirectory = new File(gameDirectory, \"mods\");\n"
+                "        if (!modsDirectory.isDirectory() && !modsDirectory.mkdirs()) {\n"
+                "            Toast.makeText(this, getString(R.string.litedirt_mods_directory_error, modsDirectory.getAbsolutePath()), Toast.LENGTH_LONG).show();\n"
+                "            return;\n"
+                "        }\n"
+                "        Bundle arguments = new Bundle();\n"
+                "        arguments.putString(ModsFragment.BUNDLE_ROOT_PATH, modsDirectory.getAbsolutePath());\n"
+                "        ZHTools.swapFragmentWithAnim(current, ModsFragment.class, ModsFragment.TAG, arguments);\n"
+                "    }\n"
+                "\n"
                 "    private void navigateTo(Class<? extends Fragment> fragmentClass, String fragmentTag) {\n"
                 "        Fragment current = getCurrentFragment();\n"
                 "        if (current == null || fragmentClass.isInstance(current)) return;\n"
