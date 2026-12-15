@@ -11,6 +11,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -156,7 +157,7 @@ internal fun WindGlyphIcon(
                         drawCircle(tint, 7.5f, androidx.compose.ui.geometry.Offset(12f, 12f), style = line)
                         drawCircle(tint, 2.3f, androidx.compose.ui.geometry.Offset(12f, 12f), style = line)
                         listOf(0f, 45f, 90f, 135f).forEach { angle ->
-                            val radians = Math.toRadians(angle)
+                            val radians = Math.toRadians(angle.toDouble())
                             val dx = kotlin.math.cos(radians).toFloat()
                             val dy = kotlin.math.sin(radians).toFloat()
                             segment(12f - dx * 10f, 12f - dy * 10f, 12f + dx * 10f, 12f + dy * 10f)
